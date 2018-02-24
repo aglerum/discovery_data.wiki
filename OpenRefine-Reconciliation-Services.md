@@ -15,6 +15,7 @@ See these resources for setting up OpenRefine reconciliation services:
 **Other Resources**
 
 * [Free your Metadata](http://freeyourmetadata.org/reconciliation/)
+* [Metadata Librarian’s Little Helper: OpenRefine Reconciliation Services. Slides](https://goo.gl/3N0Gw3)
 * [Open Refine Reconciliation API: version 0.4.7](https://api.opencorporates.com/documentation/Open-Refine-Reconciliation-API)
 * [OpenRefine Lessons for Digital Humanities: Advanced OpenRefine functions](https://data-lessons.github.io/dh-openrefine/05-advance-functions/)
 * [OpenRefine Reconciliation by connecting to database](https://youtu.be/Y5-OXywJZoY)
