@@ -24,4 +24,4 @@
 
 *[The Programming Historian: Cleaning Data with OpenRefine](https://programminghistorian.org/lessons/cleaning-data-with-openrefine)
 
-*[The Programming Historian: Fetching and Parsing Data from the Web with OpenRefine[(https://programminghistorian.org/lessons/fetch-and-parse-data-with-openrefine)
+*[The Programming Historian: Fetching and Parsing Data from the Web with OpenRefine](https://programminghistorian.org/lessons/fetch-and-parse-data-with-openrefine)
