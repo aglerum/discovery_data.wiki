@@ -22,6 +22,10 @@ See this webpage on [Merging Datasets with Common Columns](https://blog.ouseful.
 
 `isNotNull(value.match(/^Title from.*/))`
 
+OR
+
+`isNotNull(startsWith(value, "Title from"))`
+
 ### String within Value
 
 `isNotNull(value.match(/.*(Lib).*/))`
