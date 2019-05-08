@@ -64,46 +64,26 @@ WHERE
 
 typ = 1;`
 
-Count barcodes from select sublibraries and collections
-`SELECT count(barcode)
- 
-FROM sb.al_items
- 
-WHERE inst3 = 'FSU' 
+## Count barcodes from select sublibraries and collections
+
+`SELECT count(barcode) FROM sb.al_items WHERE inst3 = 'FSU' 
 
 AND ((sub_lib = 'FSINF' AND (coll_code = 'BIOG' OR coll_code = 'BIOGO' OR coll_code = 'EASY' OR coll_code = 'EASYO' OR coll_code = 'JUV' OR coll_code = 'JUVO' OR coll_code = 'PROF' OR coll_code = 'PROFO'))
 
-OR
+OR (sub_lib = 'FSRS1' AND (coll_code = 'GEN' OR coll_code = 'PECHA' OR coll_code = 'TIBO' OR coll_code = 'OVER'))
 
-(sub_lib = 'FSRS1' AND (coll_code = 'GEN' OR coll_code = 'PECHA' OR coll_code = 'TIBO' OR coll_code = 'OVER'))
+OR (sub_lib = 'FSRS2' AND (coll_code = 'GEN' OR coll_code = 'TIBO' OR coll_code = 'MEDRS'))
 
-OR
+OR sub_lib = 'FSRS3' AND coll_code = 'GEN'
 
-(sub_lib = 'FSRS2' AND (coll_code = 'GEN' OR coll_code = 'TIBO' OR coll_code = 'MEDRS'))
+OR sub_lib = 'FSRS4' AND coll_code = 'GEN'
 
-OR 
+OR sub_lib = 'FSUEN' AND coll_code = 'GEN'
 
-sub_lib = 'FSRS3' AND coll_code = 'GEN'
+OR (sub_lib = 'FSULC' AND (coll_code = 'GEN' OR coll_code = 'GRA' OR coll_code = 'JUV' OR coll_code = 'MCS' OR coll_code = 'OVER' OR coll_code = 'POP' OR coll_code = 'PROG' OR coll_code = 'SCOM' OR coll_code = 'SUB' OR coll_code = 'SUBO'))
 
-OR
+OR (sub_lib = 'FSUPL' AND (coll_code = 'GEN' OR coll_code = 'GENO'))
 
-sub_lib = 'FSRS4' AND coll_code = 'GEN'
-
-OR
-
-sub_lib = 'FSUEN' AND coll_code = 'GEN'
-
-OR
-
-(sub_lib = 'FSULC' AND (coll_code = 'GEN' OR coll_code = 'GRA' OR coll_code = 'JUV' OR coll_code = 'MCS' OR coll_code = 'OVER' OR coll_code = 'POP' OR coll_code = 'PROG' OR coll_code = 'SCOM' OR coll_code = 'SUB' OR coll_code = 'SUBO'))
-
-OR
-
-(sub_lib = 'FSUPL' AND (coll_code = 'GEN' OR coll_code = 'GENO'))
-
-OR
-
-(sub_lib = 'FSUSC' AND (coll_code = 'DIR' OR coll_code = 'GEN' OR coll_code = 'JUV' OR coll_code = 'OVER' OR coll_code = 'SCI' OR coll_code = 'SCID' OR coll_code = 'SCIO'))
-)
+OR (sub_lib = 'FSUSC' AND (coll_code = 'DIR' OR coll_code = 'GEN' OR coll_code = 'JUV' OR coll_code = 'OVER' OR coll_code = 'SCI' OR coll_code = 'SCID' OR coll_code = 'SCIO')))
 
 AND item_stat = '01';`
