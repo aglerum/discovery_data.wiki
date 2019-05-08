@@ -1,4 +1,4 @@
-# SQL Queries  (in ont particular order)
+# SQL Queries  (in no particular order)
 
 ## Items No HOL
 
