@@ -26,3 +26,17 @@
 `FROM`
     `sb.u01z00r_856 `
 `order by CODE;`
+
+## Get Sublibraries and Collections for all SUS Libraries
+
+`SELECT`
+    `inst3,`
+    `sublib_ou_code,`
+    `sublib_ou_desc,`
+    `coll_code,`
+    `coll_desc,`
+    `group_id`
+`FROM`
+    `sb.al_sublib_ou_coll`
+`WHERE`
+`typ = 1;`
