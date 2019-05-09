@@ -20,6 +20,7 @@
 
 `substr(z00r_text,23,1) <> '0');` -- for next to the last character
 
+
 `select /* dynamic_sampling(3) */ z00r_doc_number, z00r_text from sb.u01z00r_ext`
 
 `where `
