@@ -44,17 +44,7 @@ order by CODE;`
 
 `SELECT
 
-inst3,
-
-sublib_ou_code,
-
-sublib_ou_desc,
-
-coll_code,
-
-coll_desc,
-
-group_id
+inst3, sublib_ou_code, sublib_ou_desc, coll_code, coll_desc, group_id
 
 FROM
 
