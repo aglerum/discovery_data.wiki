@@ -80,3 +80,13 @@
 `OR (sub_lib = 'FSUSC' AND (coll_code = 'DIR' OR coll_code = 'GEN' OR coll_code = 'JUV' OR coll_code = 'OVER' OR coll_code = 'SCI' OR coll_code = 'SCID' OR coll_code = 'SCIO')))`
 
 `AND item_stat = '01';`
+
+## 500 fields with particular Marc Organizational Codes
+
+`SELECT z00r_sequence, z00r_doc_number, z00r_field_code,z00r_text`
+    
+`/* count(z00r_text)*/`
+
+`FROM sb.u01z00r_ext`
+
+`WHERE z00r_text LIKE '%FTaSU%' AND z00r_field_code = '500';`
