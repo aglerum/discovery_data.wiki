@@ -66,6 +66,8 @@ typ = 1;`
 
 ## Count barcodes from select sublibraries and collections
 
+**Need to: Account for suppressed holdings**
+
 `SELECT count(barcode) FROM sb.al_items WHERE inst3 = 'FSU' 
 
 AND ((sub_lib = 'FSINF' AND (coll_code = 'BIOG' OR coll_code = 'BIOGO' OR coll_code = 'EASY' OR coll_code = 'EASYO' OR coll_code = 'JUV' OR coll_code = 'JUVO' OR coll_code = 'PROF' OR coll_code = 'PROFO'))
