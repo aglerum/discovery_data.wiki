@@ -34,6 +34,10 @@ OR
 
 `or(value =="MODS_2017Su",value =="ETD-NAF")`
 
+### Count occurrences of characters
+
+`value.split("your string").length()-1 `
+
 ## Combining Values
 
 ### Concatenate Values of Multiple Columns
