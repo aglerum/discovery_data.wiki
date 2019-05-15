@@ -55,9 +55,29 @@
 
 `typ = 1;`
 
-## Count bibs linked to from select sublibraries and collections with at least one holdings that isn't suppressed
+## Count bibs from select sublibraries and collections
 
-**Need to: Account for suppressed holdings**
+... with at least one holdings that isn't suppressed and the item status is Regular Loan and the item processing status is not in process.
+
+This example was used for a title count of circulating print books with the format amused based on the sublibrary/collection. Another layer for Type = BK could be added.
+
+`SELECT COUNT(DISTINCT sb.al_items.BIB_DOC_NUM)`
+
+`FROM sb.al_items`
+
+`JOIN sb.al_hol_sta`
+
+`ON sb.al_items.HOL_DOC_NUM = sb.al_hol_sta.HOL_DOC`
+
+`WHERE sb.al_items.SUB_LIB = 'FSULC'`
+
+`AND sb.al_items.COLL_CODE = 'GEN'`
+
+`AND sb.al_items.ITEM_STAT = '01'`
+
+`AND sb.al_items.ITEM_STATS is null`
+
+`AND sb.al_hol_sta.STA_VALUE is null;`
 
 
 ## 500 fields with particular Marc Organizational Codes
