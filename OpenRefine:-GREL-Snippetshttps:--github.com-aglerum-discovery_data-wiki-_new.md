@@ -45,3 +45,15 @@ OR
 This example adds punctuation to format names that might have associated Terms of Address or Dates. Note that proper punctuation was added to `termsOfAddress` and `date` before running this GREL
 
 `cells["family"].value + ', ' + cells["given"].value + if (cells["termsOfAddress"].value!='null', cells["termsOfAddress"].value,'') + if (cells["date"].value!='null', ' ' + cells["date"].value,'')`
+
+## Manipulating Strings
+
+### Remove ".0" from numbers transformed to text; add leading a zero for single digit numbers. 
+
+For example, the number "3" transforms to text as "3.0". If a single digit text number is need, use this GREL:
+
+`replace(value,'.0','')`
+
+However, if the text number needs to have a leading zero, e.g. "03" then add a length of value conditional:
+
+`if (length(value) == 3, "0" + replace(value,'.0',''), replace(value,'.0',''))`
