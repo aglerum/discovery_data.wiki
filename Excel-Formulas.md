@@ -14,10 +14,25 @@ Example
 | 1 | yellow |
 | 2| blue |
 | 2 | red |
-| 3| pink |
+| 2| pink |
+| 3| yellow|
 
 1. Select a blank cell besides the second column (here we select cell `C2`), enter formula `=IF(A2<>A1,B2,C1 & "," & B2) `into the formula bar, and then press the **Enter **key
 2. Then select cell `C2`, and drag the **Fill Handle** down to cells you need to concatenate.
 3. Enter formula `=IF(A2<>A3,CONCATENATE(A2,",""",C2,""""),"")` into cell `D2`, and drag **Fill Handle** down to the rest cells.
 4.Select cell `D1`, and click **Data > Filter**.
 5. Click the drop-down arrow in cell `D1`, uncheck the (Blanks) box, and then click the **OK **button. You can see the cells are concatenated if the first column values are same.
+
+_Result of Step 2_
+
+| No.|Color|Concat|
+| ----- |:-----:|-----|
+| 1 | blue | blue |
+| 1 | red | blue,red |
+| 1 | pink | blue,red,pink |
+| 1 | yellow | blue,red,pink,yellow |
+| 2| blue | blue,red |
+| 2 | red | blue |
+| 2| pink | blue,red,pink |
+| 3| yellow| yellow |
+| 3|  | 0|
