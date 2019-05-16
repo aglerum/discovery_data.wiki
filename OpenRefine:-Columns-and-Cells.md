@@ -8,3 +8,13 @@ This method is very useful for working with Print08 reports with multiple holdin
 2. Go to `Edit cells > Join multi-valued cells`.
 3. Enter a pipe (`|`) for the separator.
 4. Click `OK`.
+
+## Transposing record rows to columns
+
+Use Get multiple rows from a Record row column to transpose values into columns for each ordinal name, i.e., the first value is transformed into a column for Value1, the second name into a column for Value2, etc. 
+
+1. Add a column based on that new column using this GREL: `row.record.cells["Name-Role"].value[0]` for Value1; `row.record.cells["Name-Role"].value[1]` for Value2, etc.
+2. Blank down the first, i.e. index column
+3. Facet by blank
+4. Remove matching rows
+
