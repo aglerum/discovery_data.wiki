@@ -1,0 +1,23 @@
+# Excel Formulas
+
+## Concatenate corresponding cell contents if another column contains same value
+
+Adapted from [How to concatenate cells if same value exists in another column in Excel](https://www.extendoffice.com/documents/excel/3153-excel-concatenate-if-same-value.html).
+
+Example
+
+| No.|Color|
+| ----- |:-----:|
+| 1 | blue |
+| 1 | red |
+| 1 | pink |
+| 1 | yellow |
+| 2| blue |
+| 2 | red |
+| 3| pink |
+
+1. Select a blank cell besides the second column (here we select cell `C2`), enter formula `=IF(A2<>A1,B2,C1 & "," & B2) `into the formula bar, and then press the **Enter **key
+2. Then select cell `C2`, and drag the **Fill Handle** down to cells you need to concatenate.
+3. Enter formula `=IF(A2<>A3,CONCATENATE(A2,",""",C2,""""),"")` into cell `D2`, and drag **Fill Handle** down to the rest cells.
+4.Select cell `D1`, and click **Data > Filter**.
+5. Click the drop-down arrow in cell `D1`, uncheck the (Blanks) box, and then click the **OK **button. You can see the cells are concatenated if the first column values are same.
