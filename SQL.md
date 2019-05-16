@@ -77,7 +77,9 @@ This example was used for a title count of circulating print books with the form
 
 `AND sb.al_items.ITEM_STATS is null`
 
-`AND sb.al_hol_sta.STA_VALUE is null;`
+`AND sb.al_hol_sta.STA_VALUE is null`
+
+`AND sb.al_bib_fmt.BIB_FMT = 'BK';`
 
 
 ## 500 fields with particular Marc Organizational Codes
