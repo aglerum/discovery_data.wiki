@@ -92,7 +92,9 @@ This example was used for a title count of circulating print books with the form
 
 `WHERE z00r_text LIKE '%FTaSU%' AND z00r_field_code = '500';`
 
-## Where values in one column is found within another column. 
+## Conditional for values in one column found within another column. 
+
+Note that `WHERE COLL_CODE LIKE '%'||Collections||'%'` returns null.
 
 _Data Example:_
 
@@ -114,3 +116,18 @@ _Result:_
 BIB_DOC_NUM | COLL_CODE | Collections
 | --- |---| ---|
 36832786 | GEN | GEN,GRA,JUV,MCS,OVER,POP,PROG,SCOM,SUB,SUBO
+
+
+This version returns a bib count per library type when the conditions are true.
+
+`SELECT Library_Type, Count(BIB_DOC_NUM)`
+
+`FROM data_report`
+
+`WHERE `
+
+`Collections LIKE '%'||COLL_CODE||'%' AND `
+
+`Statuses LIKE '%'||ITEM_STAT||'%'`
+
+`GROUP BY Library_Type;`
