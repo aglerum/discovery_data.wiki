@@ -120,6 +120,8 @@ BIB_DOC_NUM | COLL_CODE | Collections
 
 This version returns a bib count per library type when the conditions are true.
 
+_Query:_
+
 `SELECT Library_Type, Count(BIB_DOC_NUM)`
 
 `FROM data_report`
@@ -131,3 +133,12 @@ This version returns a bib count per library type when the conditions are true.
 `Statuses LIKE '%'||ITEM_STAT||'%'`
 
 `GROUP BY Library_Type;`
+
+_Result:_
+
+Library_Type | Count(BIB_DOC_NUM)
+| --- |---|
+Law | 44056 |
+Main | 792266 |
+Medical | 113 |
+Music | 17056 |
