@@ -91,3 +91,26 @@ This example was used for a title count of circulating print books with the form
 `FROM sb.u01z00r_ext`
 
 `WHERE z00r_text LIKE '%FTaSU%' AND z00r_field_code = '500';`
+
+## Where values in one column is found within another column. 
+
+_Data Example:_
+
+BIB_DOC_NUM | COLL_CODE | Collections
+| --- |---| ---|
+36832786 | GEN | GEN,GRA,JUV,MCS,OVER,POP,PROG,SCOM,SUB,SUBO
+36832786 | NAP | GEN,GRA,JUV,MCS,OVER,POP,PROG,SCOM,SUB,SUBO
+
+_Query:_
+
+`SELECT BIB_DOC_NUM,COLL_CODE, Collections`
+
+`FROM data_report`
+
+`WHERE Collections LIKE '%'||COLL_CODE||'%';`
+
+_Result:_
+
+BIB_DOC_NUM | COLL_CODE | Collections
+| --- |---| ---|
+36832786 | GEN | GEN,GRA,JUV,MCS,OVER,POP,PROG,SCOM,SUB,SUBO
