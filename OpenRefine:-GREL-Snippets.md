@@ -57,3 +57,15 @@ For example, the number "3" transforms to text as "3.0". If a single digit text 
 However, if the text number needs to have a leading zero, e.g. "03" then add a length of value conditional:
 
 `if (length(value) == 3, "0" + replace(value,'.0',''), replace(value,'.0',''))`
+
+### Remove duplicate string in expected position
+
+_Original String_
+
+`OSU OSU FDA`
+
+_Result String_
+
+`OSU FDA`
+
+`if(value.match(/([A-Z]{3})\s([A-Z]{3})(.*)/)[0] == value.match(/([A-Z]{3})\s([A-Z]{3})(.*)/)[1],value.match(/([A-Z]{3})\s([A-Z]{3})(.*)/)[0] + value.match(/([A-Z]{3})\s([A-Z]{3})(.*)/)[2],value)`
