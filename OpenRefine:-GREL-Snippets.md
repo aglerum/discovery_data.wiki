@@ -69,3 +69,15 @@ _Result String_
 `OSU FDA`
 
 `if(value.match(/([A-Z]{3})\s([A-Z]{3})(.*)/)[0] == value.match(/([A-Z]{3})\s([A-Z]{3})(.*)/)[1],value.match(/([A-Z]{3})\s([A-Z]{3})(.*)/)[0] + value.match(/([A-Z]{3})\s([A-Z]{3})(.*)/)[2],value)`
+
+### First seven words of a string
+
+_Original_
+
+`EXPERIMENTAL STUDY AND MODELING OF NANOTUBE BUCKYPAPER COMPOSITE ACTUATOR FOR MORPHING STRUCTURE APPLICATIONS`
+
+_Modified_
+
+`EXPERIMENTAL STUDY AND MODELING OF NANOTUBE BUCKYPAPER`
+
+`substring(value,0, indexOf(value,value.split(" ")[7]))`
