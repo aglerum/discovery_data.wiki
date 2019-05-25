@@ -71,6 +71,8 @@ _Result String_
 
 ### First seven words of a string
 
+Caution: This does not render consistently. Not sure why.
+
 `substring(value,0, indexOf(value,value.split(" ")[7]))`
 
 _Original String_
