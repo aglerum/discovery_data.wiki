@@ -72,10 +72,11 @@ _Result String_
 ### First seven words of a string
 
 `substring(value,0, indexOf(value,value.split(" ")[7]))`
-_Original_
+
+_Original String_
 
 `EXPERIMENTAL STUDY AND MODELING OF NANOTUBE BUCKYPAPER COMPOSITE ACTUATOR FOR MORPHING STRUCTURE APPLICATIONS`
 
-_Modified_
+_Result String_
 
 `EXPERIMENTAL STUDY AND MODELING OF NANOTUBE BUCKYPAPER`
