@@ -60,7 +60,11 @@ Count for occurrences of "BY". Note that in this case, there is no space before 
 
 `value.split("BY ").length()`
 
-For any Facet Counts of " BY ", parse out the latter string. Note that there is no space before "BY " because the string begins with "BY".
+For any counts of 2, review for double responsibility statements.
+
+`BY JOHANN CHRISTIAN BACH. EDITED BY J. LEE MCHUGH`
+
+For any strings that are not double responsibility statements, parse out the latter string.
 
 `substring(value,indexOf(value,'BY '))`
 
@@ -72,6 +76,11 @@ Result String
 
 `BY CHARLES FONTAINE BY MARIE CUYX BARNES`
 
+Finally, remove the "BY" string from the Normalized Title. Facet the By_string column by blank and choose false and then transform the Normalized_Title column:
+
+`replace(value, cells.By_string.value,'')`
+
+Clean up the result: Edit cells>Common transformations>Trim the leading and trailing whitespaces
 
 ### Facet if Condition True in More than One Column
 
