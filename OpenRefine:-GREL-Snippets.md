@@ -2,6 +2,18 @@
 
 See the OpenRefine wiki for an overview of [General Refine Expression Language](https://github.com/OpenRefine/OpenRefine/wiki/General-Refine-Expression-Language)
 
+## Creating Indexes
+
+### Record Index
+
+`row.record.index`
+
+### Row index
+
+`rowIndex+1`
+
+
+
 ## Cross Referencing Projects
 
 See the OpenRefine wiki for an overview of [Other GREL Functions](https://github.com/OpenRefine/OpenRefine/wiki/GREL-Other-Functions)
