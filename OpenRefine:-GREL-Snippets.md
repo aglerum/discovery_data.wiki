@@ -12,7 +12,7 @@ See the OpenRefine wiki for an overview of [General Refine Expression Language](
 
 `rowIndex+1`
 
-## Filling Null Values within a record, i.e. "Filling Up"
+## Filling Null Values within a Record (i.e. "fill up")
 
 `row.record.cells.OCLC.value[0]`
 
