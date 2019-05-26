@@ -42,11 +42,40 @@ OR
 
 `facetCount(value, "value", "last_name")`
 
+### Create a column "based on" to parse out particular string
+
+`substring(value,indexOf(value,'BY '))`
+
+_Result string_
+
+`BY MARGARET CHERYL ADAMS ROBYN G. WALL`
+
+`BY THE AMINO ACID POOL IN NEUROSPORA CRASSA`
+
+`BY RECIPROCAL EXERCISES ON THE FUNCTIONAL LEVEL OF PASSIVE CRIBCASES DESIGNATED AS MENTALLY RETARDED BY F. GENEVIEVE ANTONSON`
+
+Facet by Facet Count for occurrences of "BY".
+
+`value.split(" BY ").length()-1`
+
+For any Facet Counts of " BY ", parse out the latter string.
+
+`substring(value,indexOf(value,' BY '))`
+
+Original String
+
+`BY AN ANNOTATED EDITION OF LA CONTRAMYE DE COURT BY CHARLES FONTAINE BY MARIE CUYX BARNES`
+
+Result String
+
+`BY CHARLES FONTAINE BY MARIE CUYX BARNES`
+
+
 ### Facet if Condition True in More than One Column
 
 `and(contains(value,' BY '),contains(value,cells.Author_Last.value))`
 
-_Faceted column value_
+_Faceted column (Normalized_Title) value_
 
 `MAGNETIC AND TRANSPORT STUDIES OF BARUO₋3₋S BY CHARLES SCOTT ALEXANDER`
 
