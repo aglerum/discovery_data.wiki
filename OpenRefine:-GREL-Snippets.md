@@ -36,11 +36,23 @@ OR
 
 ### Count occurrences of characters
 
-`value.split("your string").length()-1 `
+`value.split("your string").length()-1`
 
 ### Facet by Facet Count
 
-`facetCount(value, "value", "last_name") `
+`facetCount(value, "value", "last_name")`
+
+### Facet if Condition True in More than One Column
+
+`and(contains(value,' BY '),contains(value,cells.Author_Last.value))`
+
+_Faceted column value_
+
+`MAGNETIC AND TRANSPORT STUDIES OF BARUO₋3₋S BY CHARLES SCOTT ALEXANDER`
+
+_Referred column (Author_Last) value_
+
+`ALEXANDER`
 
 ## Combining Values
 
