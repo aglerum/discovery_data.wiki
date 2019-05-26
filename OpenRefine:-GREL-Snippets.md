@@ -12,7 +12,25 @@ See the OpenRefine wiki for an overview of [General Refine Expression Language](
 
 `rowIndex+1`
 
+## Filling Null Values within a record, i.e. "Filling Up"
 
+`row.record.cells.OCLC.value[0]`
+
+_Original Table_
+
+RECORD | BIB | OCLC
+--- | --- | ---
+1|029243867|(OCoLC)30145531
+2|028146296|
+2|022940704|(OCoLC)03370311
+
+_Result Table_
+
+RECORD | BIB | OCLC
+--- | --- | ---
+1|029243867|(OCoLC)30145531
+2|028146296|(OCoLC)03370311
+2|022940704|(OCoLC)03370311
 
 ## Cross Referencing Projects
 
