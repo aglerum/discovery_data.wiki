@@ -38,6 +38,10 @@ OR
 
 `value.split("your string").length()-1 `
 
+### Facet by Facet Count
+
+`facetCount(value, "value", "last_name") `
+
 ## Combining Values
 
 ### Concatenate Values of Multiple Columns
