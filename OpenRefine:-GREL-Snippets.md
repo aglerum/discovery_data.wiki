@@ -40,6 +40,8 @@ OR
 
 ### Facet by Facet Count
 
+Facet the value on "value" for column "last_name".
+
 `facetCount(value, "value", "last_name")`
 
 ### Create a column "based on" to parse out particular string
