@@ -34,7 +34,7 @@ OR
 
 `or(value =="MODS_2017Su",value =="ETD-NAF")`
 
-### Count occurrences of characters
+### Count Occurrences of Characters
 
 `value.split("your string").length()-1`
 
@@ -56,9 +56,9 @@ _Result string_
 
 `BY RECIPROCAL EXERCISES ON THE FUNCTIONAL LEVEL OF PASSIVE CRIBCASES DESIGNATED AS MENTALLY RETARDED BY F. GENEVIEVE ANTONSON`
 
-Facet by Facet Count for occurrences of "BY".
+Count for occurrences of "BY". Note that in this case, there is no space before "BY " because the string may begin with "BY" and that the length() is not reduces by 1 as in the "Count Occurrences of Characters" snippet.
 
-`value.split(" BY ").length()-1`
+`value.split("BY ").length()`
 
 For any Facet Counts of " BY ", parse out the latter string. Note that there is no space before "BY " because the string begins with "BY".
 
