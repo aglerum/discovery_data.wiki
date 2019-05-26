@@ -60,9 +60,9 @@ Facet by Facet Count for occurrences of "BY".
 
 `value.split(" BY ").length()-1`
 
-For any Facet Counts of " BY ", parse out the latter string.
+For any Facet Counts of " BY ", parse out the latter string. Note that there is no space before "BY " because the string begins with "BY".
 
-`substring(value,indexOf(value,' BY '))`
+`substring(value,indexOf(value,'BY '))`
 
 Original String
 
