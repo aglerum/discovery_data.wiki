@@ -14,7 +14,9 @@ See the OpenRefine wiki for an overview of [General Refine Expression Language](
 
 ## Filling Null Values within a Record (i.e. "fill up")
 
-`row.record.cells.OCLC.value[0]`
+Add `isNull` conditional if there is a possibility of the cells already being populated.
+
+`if(isNull(value), row.record.cells.OCLC.value[0],value)`
 
 _Original Table_
 
