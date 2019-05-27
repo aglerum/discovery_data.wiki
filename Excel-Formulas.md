@@ -37,9 +37,15 @@ _Result of Step 2_
 | 3| yellow| yellow |
 | 3|  | 0|
 
-## Highlight rows if column A value is odd
+## Highlight rows if column A value is even or odd
 
 1. Select dataset
 2. Create a new rule using this formula:
+
+_Even_
+
+`=MOD($A1, 2)=1`
+
+_Odd_
 
 `=MOD($A1, 2)=0`
