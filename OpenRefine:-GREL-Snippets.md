@@ -147,6 +147,7 @@ However, if the text number needs to have a leading zero, e.g. "03" then add a l
 ### Remove duplicate string in expected position
 
 `if(value.match(/([A-Z]{3})\s([A-Z]{3})(.*)/)[0] == value.match(/([A-Z]{3})\s([A-Z]{3})(.*)/)[1],value.match(/([A-Z]{3})\s([A-Z]{3})(.*)/)[0] + value.match(/([A-Z]{3})\s([A-Z]{3})(.*)/)[2],value)`
+
 _Original String_
 
 `OSU OSU FDA`
