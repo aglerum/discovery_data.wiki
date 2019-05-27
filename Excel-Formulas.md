@@ -36,3 +36,10 @@ _Result of Step 2_
 | 2| pink | blue,red,pink |
 | 3| yellow| yellow |
 | 3|  | 0|
+
+## Highlight rows if column A value is odd
+
+1. Select dataset
+2. Create a new rule using this formula:
+
+`=MOD($A1, 2)=0`
