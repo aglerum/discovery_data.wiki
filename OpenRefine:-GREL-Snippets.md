@@ -198,7 +198,7 @@ Parse Year
 
 Parse Date
 
-`substring(value,8,11)`
+`substring(value,8,10)`
 
 Conditional for converting 3-character Month to 2-digit number
 
@@ -222,7 +222,7 @@ _Original String_
 
 _GREL_
 
-_if(not(startsWith(value,'Nobody')), substring(substring(value,0,indexOf(value,')')),indexOf(value,'(')+1),'No Owner')_
+`if(not(startsWith(value,'Nobody')), substring(substring(value,0,indexOf(value,')')),indexOf(value,'(')+1),'No Owner')`
 
 _Result String_
 
