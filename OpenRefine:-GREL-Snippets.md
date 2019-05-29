@@ -208,5 +208,24 @@ Entire GREL
 
 `substring(value,20) + '-' + if(substring(value,4,7) == 'Jan','01',if(substring(value,4,7) == 'Feb','02',if(substring(value,4,7) == 'Mar','03',if(substring(value,4,7) == 'Apr','04',if(substring(value,4,7) == 'May','05',if(substring(value,4,7) == 'Jun','06',if(substring(value,4,7) == 'Jul','07',if(substring(value,4,7) == 'Aug','08',if(substring(value,4,7) == 'Sep','09',if(substring(value,4,7) == 'Oct','10',if(substring(value,4,7) == 'Nov','11',if(substring(value,4,7) == 'Dec','12','')))))))))))) + '-' + substring(value,8,10)`
 
+_Result String_
+
+`2018-09-03`
+
+### Parse out interior string plus conditional
+
+_Original String_
+
+`aglerum (Annie Glerum)`
+
+`Nobody in particular`
+
+_GREL_
+
+_if(not(startsWith(value,'Nobody')), substring(substring(value,0,indexOf(value,')')),indexOf(value,'(')+1),'No Owner')_
 
 _Result String_
+
+`Annie Glerum`
+
+`No Owner`
