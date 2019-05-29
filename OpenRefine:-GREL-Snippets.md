@@ -14,10 +14,6 @@ See the OpenRefine wiki for an overview of [General Refine Expression Language](
 
 ## Filling Null Values within a Record (i.e. "fill up")
 
-Add `isNull` conditional if there is a possibility of the cells already being populated.
-
-`if(isNull(value), row.record.cells.OCLC.value[0],value)`
-
 _Original Table_
 
 RECORD | BIB | OCLC
@@ -25,6 +21,12 @@ RECORD | BIB | OCLC
 1|029243867|(OCoLC)30145531
 2|028146296|
 2|022940704|(OCoLC)03370311
+
+_GREL_
+
+Add `isNull` conditional if there is a possibility of the cells already being populated.
+
+`if(isNull(value), row.record.cells.OCLC.value[0],value)`
 
 _Result Table_
 
@@ -78,6 +80,8 @@ Facet the value on "value" for column "last_name".
 
 ## Create a column "based on" to parse out particular string
 
+_GREL_
+
 `substring(value,indexOf(value,'BY '))`
 
 _Result string_
@@ -98,13 +102,15 @@ For any counts of 2, review for double responsibility statements.
 
 For any strings that are not double responsibility statements, parse out the latter string.
 
-`substring(value,indexOf(value,'BY '))`
-
-Original String
+_Original String_
 
 `BY AN ANNOTATED EDITION OF LA CONTRAMYE DE COURT BY CHARLES FONTAINE BY MARIE CUYX BARNES`
 
-Result String
+_GREL_
+
+`substring(value,indexOf(value,'BY '))`
+
+_Result String_
 
 `BY CHARLES FONTAINE BY MARIE CUYX BARNES`
 
@@ -116,11 +122,13 @@ Clean up the result: Edit cells>Common transformations>Trim the leading and trai
 
 ### Facet if Condition True in More than One Column
 
-`and(contains(value,' BY '),contains(value,cells.Author_Last.value))`
-
 _Faceted column (Normalized_Title) value_
 
 `MAGNETIC AND TRANSPORT STUDIES OF BARUO₋3₋S BY CHARLES SCOTT ALEXANDER`
+
+_GREL_
+
+`and(contains(value,' BY '),contains(value,cells.Author_Last.value))`
 
 _Referred column (Author_Last) value_
 
@@ -148,11 +156,13 @@ However, if the text number needs to have a leading zero, e.g. "03" then add a l
 
 ### Remove duplicate string in expected position
 
-`if(value.match(/([A-Z]{3})\s([A-Z]{3})(.*)/)[0] == value.match(/([A-Z]{3})\s([A-Z]{3})(.*)/)[1],value.match(/([A-Z]{3})\s([A-Z]{3})(.*)/)[0] + value.match(/([A-Z]{3})\s([A-Z]{3})(.*)/)[2],value)`
-
 _Original String_
 
 `OSU OSU FDA`
+
+_GREL_
+
+`if(value.match(/([A-Z]{3})\s([A-Z]{3})(.*)/)[0] == value.match(/([A-Z]{3})\s([A-Z]{3})(.*)/)[1],value.match(/([A-Z]{3})\s([A-Z]{3})(.*)/)[0] + value.match(/([A-Z]{3})\s([A-Z]{3})(.*)/)[2],value)`
 
 _Result String_
 
@@ -160,14 +170,43 @@ _Result String_
 
 ### First seven words of a string
 
-Caution: This does not render consistently. Not sure why.
-
-`substring(value,0, indexOf(value,value.split(" ")[7]))`
+Caution: This does not render consistently. Not sure why. Check result. It may be because of leading or trailing spaces.
 
 _Original String_
 
 `EXPERIMENTAL STUDY AND MODELING OF NANOTUBE BUCKYPAPER COMPOSITE ACTUATOR FOR MORPHING STRUCTURE APPLICATIONS`
 
+_GREL_
+
+`substring(value,0, indexOf(value,value.split(" ")[7]))`
+
 _Result String_
 
 `EXPERIMENTAL STUDY AND MODELING OF NANOTUBE BUCKYPAPER`
+
+### Tranform string type date to YYYY-MM-DD
+
+_Original String_
+
+`Tue Aug 14 11:31:13 2018`
+
+_GREL_
+
+Parse Year
+
+`substring(value,20)`
+
+Parse Date
+
+`substring(value,8,11)`
+
+Conditional for converting 3-character Month to 2-digit number
+
+`if(substring(value,4,7) == 'Jan','01',if(substring(value,4,7) == 'Feb','02',if(substring(value,4,7) == 'Mar','03',if(substring(value,4,7) == 'Apr','04',if(substring(value,4,7) == 'May','05',if(substring(value,4,7) == 'Jun','06',if(substring(value,4,7) == 'Jul','07',if(substring(value,4,7) == 'Aug','08',if(substring(value,4,7) == 'Sep','09',if(substring(value,4,7) == 'Oct','10',if(substring(value,4,7) == 'Nov','11',if(substring(value,4,7) == 'Dec','12',''))))))))))))`
+
+Entire GREL
+
+`substring(value,20) + '-' + if(substring(value,4,7) == 'Jan','01',if(substring(value,4,7) == 'Feb','02',if(substring(value,4,7) == 'Mar','03',if(substring(value,4,7) == 'Apr','04',if(substring(value,4,7) == 'May','05',if(substring(value,4,7) == 'Jun','06',if(substring(value,4,7) == 'Jul','07',if(substring(value,4,7) == 'Aug','08',if(substring(value,4,7) == 'Sep','09',if(substring(value,4,7) == 'Oct','10',if(substring(value,4,7) == 'Nov','11',if(substring(value,4,7) == 'Dec','12','')))))))))))) + '-' + substring(value,8,10)`
+
+
+_Result String_
