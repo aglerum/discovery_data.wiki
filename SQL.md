@@ -142,3 +142,13 @@ Law | 44056 |
 Main | 792266 |
 Medical | 113 |
 Music | 17056 |
+
+## Match fields based on tag, patterns in the field's text
+
+This query retrieved a list of bib numbers where the record had a faculty publication note.
+
+`SELECT /* dynamic_sampling(3) */ z00r_doc_number, z00r_text `
+
+`FROM sb.u01z00r_ext`
+
+`WHERE z00r_field_code = '590' AND z00r_text LIKE '%$FTaSU' AND lower(z00r_text) LIKE '%faculty publication%';`
