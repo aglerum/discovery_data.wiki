@@ -4,7 +4,7 @@
 
 Adapted from [How to concatenate cells if same value exists in another column in Excel](https://www.extendoffice.com/documents/excel/3153-excel-concatenate-if-same-value.html).
 
-Example
+_Original_
 
 | No.|Color|
 | ----- |:-----:|
@@ -49,3 +49,23 @@ _Even_
 _Odd_
 
 `=MOD($A1, 2)=0`
+
+## Days since today
+
+_Original_
+
+| Created|Days Since Created|
+| ----- |-----|
+| 1/23/19 | |
+
+Verify that the "Created column in Date format and the "Days Since Created" is in Number format.
+
+Enter this formula ('today' was 6/10/19)
+
+`=DAYS(TODAY(),A2)`
+
+_Result_
+
+| Created|Days Since Created|
+| ----- |-----|
+| 1/23/19 | 138 |
