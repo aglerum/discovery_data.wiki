@@ -78,6 +78,36 @@ Facet the value on "value" for column "last_name".
 
 `facetCount(value, "value", "last_name")`
 
+## Parse by Particular Character
+
+_Original String_
+
+`FAMU ARCHITECTURE LIBRARY`
+
+_GREL_
+
+`split(value,' ')[0]`
+
+_Result String_
+
+`FAMU`
+
+_GREL_
+
+`split(value,' ')[1]`
+
+_Result String_
+
+`ARCHITECTURE`
+
+`split(value,' ')[2]`
+
+_Result String_
+
+`LIBRARY`
+
+
+
 ## Create a column "based on" to parse out particular string
 
 _GREL_
