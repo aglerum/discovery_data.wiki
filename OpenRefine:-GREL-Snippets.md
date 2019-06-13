@@ -106,64 +106,6 @@ _Result String_
 
 `LIBRARY`
 
-
-
-## Create a column "based on" to parse out particular string
-
-_GREL_
-
-`substring(value,indexOf(value,'BY '))`
-
-_Result string_
-
-`BY MARGARET CHERYL ADAMS ROBYN G. WALL`
-
-`BY THE AMINO ACID POOL IN NEUROSPORA CRASSA`
-
-`BY RECIPROCAL EXERCISES ON THE FUNCTIONAL LEVEL OF PASSIVE CRIBCASES DESIGNATED AS MENTALLY RETARDED BY F. GENEVIEVE ANTONSON`
-
-Count for occurrences of "BY". Note that in this case, there is no space before "BY " because the string may begin with "BY" and that the length() is not reduces by 1 as in the "Count Occurrences of Characters" snippet.
-
-`value.split("BY ").length()`
-
-For any counts of 2, review for double responsibility statements.
-
-`BY JOHANN CHRISTIAN BACH. EDITED BY J. LEE MCHUGH`
-
-For any strings that are not double responsibility statements, parse out the latter string.
-
-_Original String_
-
-`BY AN ANNOTATED EDITION OF LA CONTRAMYE DE COURT BY CHARLES FONTAINE BY MARIE CUYX BARNES`
-
-_GREL_
-
-`substring(value,indexOf(value,'BY '))`
-
-_Result String_
-
-`BY CHARLES FONTAINE BY MARIE CUYX BARNES`
-
-Finally, remove the "BY" string from the Normalized Title. Facet the By_string column by blank and choose false and then transform the Normalized_Title column:
-
-`replace(value, cells.By_string.value,'')`
-
-Clean up the result: Edit cells>Common transformations>Trim the leading and trailing whitespaces
-
-### Facet if Condition True in More than One Column
-
-_Faceted column (Normalized_Title) value_
-
-`MAGNETIC AND TRANSPORT STUDIES OF BARUO₋3₋S BY CHARLES SCOTT ALEXANDER`
-
-_GREL_
-
-`and(contains(value,' BY '),contains(value,cells.Author_Last.value))`
-
-_Referred column (Author_Last) value_
-
-`ALEXANDER`
-
 ## Combining Values
 
 ### Concatenate Values of Multiple Columns
@@ -259,3 +201,59 @@ _Result String_
 `Annie Glerum`
 
 `No Owner`
+
+## Create a column "based on" to parse out particular string
+
+_GREL_
+
+`substring(value,indexOf(value,'BY '))`
+
+_Result string_
+
+`BY MARGARET CHERYL ADAMS ROBYN G. WALL`
+
+`BY THE AMINO ACID POOL IN NEUROSPORA CRASSA`
+
+`BY RECIPROCAL EXERCISES ON THE FUNCTIONAL LEVEL OF PASSIVE CRIBCASES DESIGNATED AS MENTALLY RETARDED BY F. GENEVIEVE ANTONSON`
+
+Count for occurrences of "BY". Note that in this case, there is no space before "BY " because the string may begin with "BY" and that the length() is not reduces by 1 as in the "Count Occurrences of Characters" snippet.
+
+`value.split("BY ").length()`
+
+For any counts of 2, review for double responsibility statements.
+
+`BY JOHANN CHRISTIAN BACH. EDITED BY J. LEE MCHUGH`
+
+For any strings that are not double responsibility statements, parse out the latter string.
+
+_Original String_
+
+`BY AN ANNOTATED EDITION OF LA CONTRAMYE DE COURT BY CHARLES FONTAINE BY MARIE CUYX BARNES`
+
+_GREL_
+
+`substring(value,indexOf(value,'BY '))`
+
+_Result String_
+
+`BY CHARLES FONTAINE BY MARIE CUYX BARNES`
+
+Finally, remove the "BY" string from the Normalized Title. Facet the By_string column by blank and choose false and then transform the Normalized_Title column:
+
+`replace(value, cells.By_string.value,'')`
+
+Clean up the result: Edit cells>Common transformations>Trim the leading and trailing whitespaces
+
+### Facet if Condition True in More than One Column
+
+_Faceted column (Normalized_Title) value_
+
+`MAGNETIC AND TRANSPORT STUDIES OF BARUO₋3₋S BY CHARLES SCOTT ALEXANDER`
+
+_GREL_
+
+`and(contains(value,' BY '),contains(value,cells.Author_Last.value))`
+
+_Referred column (Author_Last) value_
+
+`ALEXANDER`
