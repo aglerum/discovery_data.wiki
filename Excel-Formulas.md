@@ -69,3 +69,7 @@ _Result_
 | Created|Days Since Created|
 | ----- |-----|
 | 1/23/19 | 138 |
+
+## Compare text values in columns
+
+`=IF(EXACT(A2,B2),"Yes","No")`
