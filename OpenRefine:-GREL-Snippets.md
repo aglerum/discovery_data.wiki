@@ -106,7 +106,7 @@ _Result String_
 
 `LIBRARY`
 
-## Parse subfields in Aleph Sequential
+## Parse Subfields in Aleph Sequential
 
 _Original String_
 
