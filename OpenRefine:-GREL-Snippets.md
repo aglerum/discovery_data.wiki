@@ -106,6 +106,32 @@ _Result String_
 
 `LIBRARY`
 
+## Parse subfields in Aleph Sequential
+
+Note: This example is effective in parsing subfields $a-c and $h but further parsing is necessary to account for subfields $i, $t, $x, and $z.
+
+_Original String_
+
+`$$affmfgc$$bGCUMN$$cMAIN$$hHF5387$$i.B6 1997$$xnoc2`
+
+_GREL_
+
+In this example, the value for $a is parsed.
+
+`value.match(/(\${2}a{1})(.*)(\${2}b{1}).*/)[1]`
+
+_Result String_
+
+`ffmfgc`
+
+In this example, the value for $h is parsed.
+
+`value.match(/(.*\${2}h{1})(.*)(\${2}i{1}).*/)[1]`
+
+_Result String_
+
+`HF5387`
+
 ## Combining Values
 
 ### Concatenate Values of Multiple Columns
