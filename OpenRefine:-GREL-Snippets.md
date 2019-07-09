@@ -128,6 +128,9 @@ However, if the text number needs to have a leading zero, e.g. "03" then add a l
 
 ### Remove duplicate string in expected position
 
+Note that the predicate (`[0]`) indicates the capturing group. For example, with `value.match(/([A-Z]{3})\s([A-Z]{3})(.*)/)[0]`, `([A-Z]{3})` is the first group.
+
+#### Example 1
 _Original String_
 
 `OSU OSU FDA`
@@ -139,6 +142,19 @@ _GREL_
 _Result String_
 
 `OSU FDA`
+
+#### Example 2
+
+_Original String_
+
+`1 FSU Holding;3 other SUL Holdings;3 other SUL Holdings;1 FSU Holding;3 other SUL Holdings;;;`
+
+_GREL_
+`value.match(/.*(\d{1}\s[A-Z]{3}\sHolding).*/)[0] + '; ' +  value.match(/.*(\d{1}\s(other)\s[A-Z]{3}\sHoldings).*/)[0]`
+
+_Result String_
+
+`1 FSU Holding; 3 other SUL Holdings`
 
 ### First seven words of a string
 
