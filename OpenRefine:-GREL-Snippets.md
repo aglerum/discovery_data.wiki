@@ -108,8 +108,6 @@ _Result String_
 
 ## Parse subfields in Aleph Sequential
 
-Note: This example is effective in parsing subfields $a-c and $h but further parsing is necessary to account for subfields $i, $t, $x, and $z.
-
 _Original String_
 
 `$$affmfgc$$bGCUMN$$cMAIN$$hHF5387$$i.B6 1997$$xnoc2`
@@ -131,6 +129,38 @@ In this example, the value for $h is parsed.
 _Result String_
 
 `HF5387`
+
+Note: The examples above are effective in parsing subfields $a-c and $h but further parsing is necessary to account for subfields $i, $t, $x, and $z. 
+
+For example, this GREL parsing out the $i from the $x but does not parse out $t.
+
+_GREL_
+
+`if(contains(value, '$$x'),value.match(/.*(\${2}i{1})(.*)(\${2}x{1}.*)/)[1],value.match(/^(.*\${2}i{1})(.*)?/)[1])`
+
+_Original String_
+
+`$$affmfgc$$bGCUMN$$cMAIN$$hHF5387$$i.B6 1997$$xnoc2`
+
+_Result String_
+
+`.B6 1997`
+
+_Original String_
+
+`$$aFPeU$$bWFPAC$$cPGEN$$hPS3511.A86$$iS68 1956`
+
+_Result String_
+
+`S68 1956`
+
+_Original String_
+
+`$$aFPeU$$bWFPAC$$cPGEN$$hPS3511.A86$$iS68 1956$$t2`
+
+_Result String_
+
+`S68 1956$$t2`
 
 ## Combining Values
 
