@@ -1,4 +1,4 @@
-# Miscellaneous OSX Terminal Commands
+# OSX Terminal Commands
 
 ## Copy files from one folder into another. 
 
