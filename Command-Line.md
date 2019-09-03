@@ -1,5 +1,11 @@
 # OSX Terminal Commands
 
+## Merge files
+
+Change directory to the oath of the files to be combined.
+
+`cat *.csv > newfile.csv`
+
 ## Copy files from one folder into another. 
 
 This is useful for parsing ProQuest ETD zipped folders. 
@@ -16,3 +22,12 @@ _Any file with this extension:_ `*.pdf`
 _Destination folder:_ `PDF`
 
 `ditto etdadmin_upload_371873/*.pdf PDF`
+
+
+# Windows Terminal Commands
+
+Change directory to the oath of the files to be combined.
+
+## Merge files
+
+`copy *.csv newfile.csv`
