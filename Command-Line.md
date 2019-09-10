@@ -23,6 +23,16 @@ _Destination folder:_ `PDF`
 
 `ditto etdadmin_upload_371873/*.pdf PDF`
 
+# Create TAR files
+
+Compress a file
+
+`tar -cvzf usedit2db.tar.gz /Users/Annie/Sites/devdesktop/usedit2_bkup_20190909_1953.sql` 
+
+Compress a directory
+
+`tar -cvzf usedit2.tar.gz /Users/Annie/Sites/devdesktop/usedit2`
+
 
 # Windows Terminal Commands
 
