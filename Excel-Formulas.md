@@ -87,9 +87,9 @@ _&a1&_ is the column with the text values
 
 `=SUMIF(range,text,sum_range)`
 
-* _range _is column with the text values
-* _text _is the text to match
-* _sum_range _is the column with the count values
+* _range_ is column with the text values
+* _text_ is the text to match
+* _sum_range_ is the column with the count values
 
 
 ### Example
