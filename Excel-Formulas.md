@@ -85,20 +85,17 @@ _&a1&_ is the column with the text values
 
 ### Generic formula
 
-`=SUMIF(range,A1,sum_range)`
+`=SUMIF(range,text,sum_range)`
 
-range is column with the text values
+* _range _is column with the text values
+* _text _is the text to match
+* _sum_range _is the column with the count values
 
-*"&A1&"* or is the text to match
-
-sum_range is the column with the count values
 
 ### Example
 
 `=SUMIF(D2:D247,G2,E2:E247)`
 
-D2:D247 is column with the text values)
-
-G2 is the text to match
-
-E2:E247 is the column with the count values
+* _D2:D247_ is column with the text values)
+* _G2_ is the text to match
+* _E2:E247_ is the column with the count values
