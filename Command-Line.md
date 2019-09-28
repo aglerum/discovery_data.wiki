@@ -2,9 +2,15 @@
 
 ## Merge files
 
-Change directory to the oath of the files to be combined.
+Change directory to the path of the files to be combined.
+
+If all of the files in the directory of the same type are to be concatenated:
 
 `cat *.csv > newfile.csv`
+
+If select files in the directory are to be concatenated:
+
+`cat file1.csv file2.csv > newfile.csv`
 
 ## Copy files from one folder into another. 
 
