@@ -99,3 +99,9 @@ _&a1&_ is the column with the text values
 * _D2:D247_ is column with the text values)
 * _G2_ is the text to match
 * _E2:E247_ is the column with the count values
+
+## Convert Underscored Text to Camel Case
+
+A1 is the text to convert
+
+`=LOWER(LEFT(A1)) & MID(SUBSTITUTE(PROPER(A1),"_",""),2,LEN(A1))`
