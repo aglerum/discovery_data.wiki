@@ -349,6 +349,8 @@ You will now have a single record per each unique index.
 
 ### Compute the sum of their column "Count"
 
+If not so already, change the Show As to Record mode.
+
 1. Add a new column based on "Count" (make sure  that it contains numbers and not strings)
 2. Use this GREL: `row.record.cells.Count.value.sum()` (note that "Count" is the column name, not a function)
 3. Perform a "facet by blank" on the Index column to isolate or remove duplicates.
