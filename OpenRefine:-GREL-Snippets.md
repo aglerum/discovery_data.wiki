@@ -228,7 +228,41 @@ _Result String_
 
 `EXPERIMENTAL STUDY AND MODELING OF NANOTUBE BUCKYPAPER`
 
-### Tranform string type date to YYYY-MM-DD
+## Dates
+
+### Transform M/D/YY to YYYY-MM-DD
+
+9/1/18
+
+_Issue 1:_ Some of the years are in the 1900s and others are in the 2000s. Since the values are text and not numbers, a "greater than" if statement cannot be used. 
+
+_Issue 2:_ Some of the months and days are only one digit. 
+
+_Solution:_ Create a helper column to convert the year as string to year as date. (Note that this dataset only had 2000 years up to 2019.) For month or day, use if statements to add a leading zero if the length of the month or day digits is one.
+
+1. Create a column named YEAR based on the M/D/YY column using this GREL: 'value.split('/')[2]'
+2. Transform the YEAR column To number
+3. In the M/D/YY column, use this GREL:
+
+`if(cells.YEAR.value > 19,'19','20') + value.split('/')[2] + '-' + if(length(value.split('/')[0]) == 1, '0' + value.split('/')[0],value.split('/')[0]) + '-' + if(length(value.split('/')[1]) == 1, '0' + value.split('/')[1],value.split('/')[1])`
+
+Delete the YEAR column.
+
+### Transform D-MON-YY to YYYY-MM-DD
+
+01-OCT-19
+
+Note that in this case, the day consists of two digits.
+
+1. Create a column named YEAR based on the D-MON-YY column using this GREL: 'value.split('-')[2]'
+2. Transform the YEAR column To number
+3. In the M/D/YY column, use this GREL:
+
+if(cells.YEAR.value > 19,'19','20') + value.split('-')[2] + '-' + if(value.split('-')[1] == 'JAN','01',if(value.split('-')[1] == 'FEB','02',if(value.split('-')[1] == 'MAR','03',if(value.split('-')[1] == 'APR','04',if(value.split('-')[1] == 'MAY','05',if(value.split('-')[1] == 'JUN','06',if(value.split('-')[1] == 'JUL','07',if(value.split('-')[1] == 'AUG','08',if(value.split('-')[1] == 'SEP','09',if(value.split('-')[1] == 'OCT','10',if(value.split('-')[1] == 'NOV','11',if(value.split('-')[1] == 'DEC','12','ERROR')))))))))))) + '-' + value.split('-')[0]
+
+Delete the YEAR column.
+
+### Transform DAY MON DD HH:MM:SS YYYY to YYYY-MM-DD
 
 _Original String_
 
