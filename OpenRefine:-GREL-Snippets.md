@@ -392,3 +392,21 @@ If not so already, change the Show As to Record mode.
 ### Example GREL to create the Index
 
 `value + cells.Year.value + cells.Month.value + cells.Date.value + cells.Fiscal_Year.value + cells.Addition_Withdraw.value + cells.Title_Volume.value + cells.Location.value + cells.Method.value + cells.Unit.value + cells.Acq_Type.value + cells.Vendor.value`
+
+## Remove ending substring
+
+_Original_
+
+`v.9, c.2`
+`Bd.4/1, c.2`
+`v.1 high, c.5`
+
+_GREL_
+`substring(value,0,indexOf(value,value.match(/(.*)(,\sc\.\d?)/)[1]))`
+
+_Result_
+
+`v.9`
+`Bd.4/1`
+`v.1 high`
+
