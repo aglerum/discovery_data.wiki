@@ -405,6 +405,8 @@ _Original_
 
 `fasc.2`
 
+`v.3, acc.`
+
 _GREL_
 `substring(value,0,indexOf(value,value.match(/(.*)(,\sc\.\d?)/)[1]))`
 
@@ -415,5 +417,7 @@ _Result_
 `Bd.4/1`
 
 `v.1 high`
+
+`[not transformed]`
 
 `[not transformed]`
