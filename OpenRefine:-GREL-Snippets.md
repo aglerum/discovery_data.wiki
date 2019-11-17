@@ -398,8 +398,12 @@ If not so already, change the Show As to Record mode.
 _Original_
 
 `v.9, c.2`
+
 `Bd.4/1, c.2`
+
 `v.1 high, c.5`
+
+`fasc.2`
 
 _GREL_
 `substring(value,0,indexOf(value,value.match(/(.*)(,\sc\.\d?)/)[1]))`
@@ -407,6 +411,9 @@ _GREL_
 _Result_
 
 `v.9`
+
 `Bd.4/1`
+
 `v.1 high`
 
+`[not transformed]`
