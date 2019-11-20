@@ -250,7 +250,7 @@ Delete the YEAR column.
 
 ### Transform D-MON-YY to YYYY-MM-DD
 
-01-OCT-19
+01-Oct-19
 
 Note that in this case, the day consists of two digits.
 
@@ -258,7 +258,7 @@ Note that in this case, the day consists of two digits.
 2. Transform the YEAR column To number
 3. In the M/D/YY column, use this GREL:
 
-if(cells.YEAR.value > 19,'19','20') + value.split('-')[2] + '-' + if(value.split('-')[1] == 'JAN','01',if(value.split('-')[1] == 'FEB','02',if(value.split('-')[1] == 'MAR','03',if(value.split('-')[1] == 'APR','04',if(value.split('-')[1] == 'MAY','05',if(value.split('-')[1] == 'JUN','06',if(value.split('-')[1] == 'JUL','07',if(value.split('-')[1] == 'AUG','08',if(value.split('-')[1] == 'SEP','09',if(value.split('-')[1] == 'OCT','10',if(value.split('-')[1] == 'NOV','11',if(value.split('-')[1] == 'DEC','12','ERROR')))))))))))) + '-' + value.split('-')[0]
+if(cells.YEAR.value > 20,'19','20') + value.split('-')[2] + '-' + if(value.split('-')[1] == 'Jan','01',if(value.split('-')[1] == 'Feb','02',if(value.split('-')[1] == 'Mar','03',if(value.split('-')[1] == 'Apr','04',if(value.split('-')[1] == 'May','05',if(value.split('-')[1] == 'Jun','06',if(value.split('-')[1] == 'Jul','07',if(value.split('-')[1] == 'Aug','08',if(value.split('-')[1] == 'Sep','09',if(value.split('-')[1] == 'Oct','10',if(value.split('-')[1] == 'Nov','11',if(value.split('-')[1] == 'Dec','12','ERROR')))))))))))) + '-' + value.split('-')[0]
 
 Delete the YEAR column.
 
