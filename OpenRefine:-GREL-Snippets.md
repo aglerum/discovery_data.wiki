@@ -162,6 +162,24 @@ _Result String_
 
 `S68 1956$$t2`
 
+### Parse out interior string plus conditional
+
+_Original String_
+
+`aglerum (Annie Glerum)`
+
+`Nobody in particular`
+
+_GREL_
+
+`if(not(startsWith(value,'Nobody')), substring(substring(value,0,indexOf(value,')')),indexOf(value,'(')+1),'No Owner')`
+
+_Result String_
+
+`Annie Glerum`
+
+`No Owner`
+
 ## Combining Values
 
 ### Concatenate Values of Multiple Columns
@@ -256,9 +274,10 @@ Note that in this case, the day consists of two digits.
 
 1. Create a column named YEAR based on the D-MON-YY column using this GREL: 'value.split('-')[2]'
 2. Transform the YEAR column To number
-3. In the M/D/YY column, use this GREL:
+3. In the M/D/YY column, Transform to Uppercase
+4. Transform again use this GREL:
 
-if(cells.YEAR.value > 20,'19','20') + value.split('-')[2] + '-' + if(value.split('-')[1] == 'Jan','01',if(value.split('-')[1] == 'Feb','02',if(value.split('-')[1] == 'Mar','03',if(value.split('-')[1] == 'Apr','04',if(value.split('-')[1] == 'May','05',if(value.split('-')[1] == 'Jun','06',if(value.split('-')[1] == 'Jul','07',if(value.split('-')[1] == 'Aug','08',if(value.split('-')[1] == 'Sep','09',if(value.split('-')[1] == 'Oct','10',if(value.split('-')[1] == 'Nov','11',if(value.split('-')[1] == 'Dec','12','ERROR')))))))))))) + '-' + value.split('-')[0]
+if(cells.YEAR.value > 20,'19','20') + value.split('-')[2] + '-' + if(value.split('-')[1] == 'JAN','01',if(value.split('-')[1] == 'FEB','02',if(value.split('-')[1] == 'MAR','03',if(value.split('-')[1] == 'APR','04',if(value.split('-')[1] == 'MAY','05',if(value.split('-')[1] == 'JUN','06',if(value.split('-')[1] == 'JUL','07',if(value.split('-')[1] == 'AUG','08',if(value.split('-')[1] == 'SEP','09',if(value.split('-')[1] == 'OCT','10',if(value.split('-')[1] == 'NOV','11',if(value.split('-')[1] == 'DEC','12','ERROR')))))))))))) + '-' + value.split('-')[0]
 
 Delete the YEAR column.
 
@@ -290,23 +309,7 @@ _Result String_
 
 `2018-09-03`
 
-### Parse out interior string plus conditional
 
-_Original String_
-
-`aglerum (Annie Glerum)`
-
-`Nobody in particular`
-
-_GREL_
-
-`if(not(startsWith(value,'Nobody')), substring(substring(value,0,indexOf(value,')')),indexOf(value,'(')+1),'No Owner')`
-
-_Result String_
-
-`Annie Glerum`
-
-`No Owner`
 
 ## Create a column "based on" to parse out particular string
 
