@@ -277,7 +277,7 @@ Note that in this case, the day consists of two digits.
 3. In the M/D/YY column, Transform to Uppercase
 4. Transform again use this GREL:
 
-if(cells.YEAR.value > 20,'19','20') + value.split('-')[2] + '-' + if(value.split('-')[1] == 'JAN','01',if(value.split('-')[1] == 'FEB','02',if(value.split('-')[1] == 'MAR','03',if(value.split('-')[1] == 'APR','04',if(value.split('-')[1] == 'MAY','05',if(value.split('-')[1] == 'JUN','06',if(value.split('-')[1] == 'JUL','07',if(value.split('-')[1] == 'AUG','08',if(value.split('-')[1] == 'SEP','09',if(value.split('-')[1] == 'OCT','10',if(value.split('-')[1] == 'NOV','11',if(value.split('-')[1] == 'DEC','12','ERROR')))))))))))) + '-' + value.split('-')[0]
+`if(cells.YEAR.value > 19,'19','20') + value.split('-')[2] + '-' + if(value.split('-')[1] == 'JAN','01',if(value.split('-')[1] == 'FEB','02',if(value.split('-')[1] == 'MAR','03',if(value.split('-')[1] == 'APR','04',if(value.split('-')[1] == 'MAY','05',if(value.split('-')[1] == 'JUN','06',if(value.split('-')[1] == 'JUL','07',if(value.split('-')[1] == 'AUG','08',if(value.split('-')[1] == 'SEP','09',if(value.split('-')[1] == 'OCT','10',if(value.split('-')[1] == 'NOV','11',if(value.split('-')[1] == 'DEC','12','ERROR')))))))))))) + '-' + value.split('-')[0]`
 
 Delete the YEAR column.
 
