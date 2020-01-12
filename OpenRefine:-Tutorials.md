@@ -4,6 +4,8 @@
 
 [Downloads, Other Distributions, and Extensions](http://openrefine.org/download.html)
 
+[Installing Extensions](https://github.com/OpenRefine/OpenRefine/wiki/Installing-Extensions)
+
 **Directories**
 
 [Where Is Data Stored](https://github.com/OpenRefine/OpenRefine/wiki/FAQ:-Where-Is-Data-Stored%3F)
