@@ -6,42 +6,54 @@ Where "Rate" is the column with number values within a record. See the example a
 
 *Min* 
 
-sort(row.record.cells.Rate.value)[0]
+`sort(row.record.cells.Rate.value)[0]`
 
 *Max* 
 
-reverse(sort(row.record.cells.Rate.value))[0]
+`reverse(sort(row.record.cells.Rate.value))[0]`
 
 *Mean*
 
-ceil() rounds up to nearest integer
+_Optional:_ `ceil()` rounds up to nearest integer
 
-ceil(sum(row.record.cells.Rate.value)/length(row.record.cells.Rate.value))
+`ceil(sum(row.record.cells.Rate.value)/length(row.record.cells.Rate.value))`
 
 *Mode*
 
+Gets array value with position of highest facet count
 
-
-*Median*
-
-Lists unique numbers
-
-row.record.cells.Rate.value[length(uniques(row.record.cells.Rate.value))/2]
+`reverse(sort(row.record.cells.Rate.value))[indexOf(toString(facetCount(row.record.cells.Rate.value, "value", "Rate")),toString(reverse(sort(facetCount(row.record.cells.Rate.value, "value", "Rate")))[0]))]`
 
 _Component functions_
 
-`uniques(row.record.cells.Rate.value)`
+Facet Count the array (Returns the facets counts for each value in the array)
 
-Gets length of unique values of the array
+`facetCount(row.record.cells.Rate.value, "value", "Rate")`
 
-`length(uniques(row.record.cells.Rate.value))`
+Finds highest number of this array
 
-Gets half of the length of unique values of the array to use for array predicate
+`reverse(sort(facetCount(row.record.cells.Rate.value, "value", "Rate")))[0]`
 
-`length(uniques(row.record.cells.Rate.value))/2`
+Gets index of array value with the facet count of the highest number
+
+_indexOf(toString(facetCount(row.record.cells.Rate.value, "value", "Rate")),toString(reverse(sort(facetCount(row.record.cells.Rate.value, "value", "Rate")))[0]))_
+
+*Median*
+
+row.record.cells.Rate.value[length(row.record.cells.Rate.value)/2]
+
+_Component functions_
+
+Gets length of the array (i.e. number of values)
+
+`length(row.record.cells.Rate.value)`
+
+Gets half of the length of the array
+
+`length(row.record.cells.Rate.value)/2`
 
 *Example Array* 
 
-row.record.cells.Rate.value = 
+`row.record.cells.Rate.value` = 
 
 [ 47, 48, 48, 49, 49, 49, 50, 50, 50, 50, 50, 50, 51, 51, 51, 51, 51, 51, 51, 51, 51, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 54, 54, 54, 54, 54, 54, 54, 54, 55, 55, 55, 56, 56, 56, 56, 56, 57, 57, 58, 58, 59, 60, 61, 62, 62, 63, 63, 63, 64, 64, 65, 65, 65, 65, 65, 65, 65, 65, 66, 66, 66, 66, 66, 66, 66, 66, 67, 67, 67, 67, 67, 67, 67, 67, 67, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 69, 69, 69, 69, 69, 69, 69, 69, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 71, 71, 71, 71, 71, 71, 71, 71, 72, 72, 72, 72, 72, 72, 72, 73, 73, 73, 74, 74, 74, 74, 75, 75, 75, 75, 75, 75, 75, 75, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 77, 77, 77, 77, 78, 78, 79, 79, 80, 80, 80, 80, 80, 81, 81, 81, 81, 81, 81, 81, 81, 82, 82, 82, 82, 82, 83, 83, 83, 84, 85, 85, 85, 85, 86, 86, 86, 86, 86, 86, 86, 86, 87, 87, 89, 89, 90, 90, 91, 92, 92, 94, 94, 97, 98, 99, 102, 102, 106, 108 ]
