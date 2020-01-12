@@ -18,6 +18,8 @@
 
 **Tutorials**
 
+[OpenRefine Foundation Course](https://courses.tranzf.org/course/view.php?id=18)
+
 [Cleaning Data with Refine - School of Data](https://schoolofdata.org/handbook/recipes/cleaning-data-with-refine/)
 
 [Getting Started with OpenRefine](http://thomaspadilla.org/dataprep/)
