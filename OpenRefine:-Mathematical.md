@@ -1,4 +1,4 @@
-# OpenRefine: Mathematical Functions
+# OpenRefine: Mathematical
 
 ## [GREL Math Functions](https://github.com/OpenRefine/OpenRefine/wiki/GREL-Math-Functions)
 
