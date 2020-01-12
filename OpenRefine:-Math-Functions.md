@@ -20,6 +20,20 @@ _Optional:_ `ceil()` rounds up to nearest integer
 
 `ceil(sum(row.record.cells.Rate.value)/length(row.record.cells.Rate.value))`
 
+###Median
+
+row.record.cells.Rate.value[length(row.record.cells.Rate.value)/2]
+
+_Component functions_
+
+Gets length of the array (i.e. number of values)
+
+`length(row.record.cells.Rate.value)`
+
+Gets half of the length of the array
+
+`length(row.record.cells.Rate.value)/2`
+
 ###Mode
 
 Gets array value with position of highest facet count
@@ -39,20 +53,6 @@ Finds highest number of this array
 Gets index of array value with the facet count of the highest number
 
 _indexOf(toString(facetCount(row.record.cells.Rate.value, "value", "Rate")),toString(reverse(sort(facetCount(row.record.cells.Rate.value, "value", "Rate")))[0]))_
-
-###Median
-
-row.record.cells.Rate.value[length(row.record.cells.Rate.value)/2]
-
-_Component functions_
-
-Gets length of the array (i.e. number of values)
-
-`length(row.record.cells.Rate.value)`
-
-Gets half of the length of the array
-
-`length(row.record.cells.Rate.value)/2`
 
 ###Example Array 
 
