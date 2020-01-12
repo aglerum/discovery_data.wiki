@@ -1,24 +1,26 @@
 # OpenRefine: Math Functions
 
+## Min, Max, Mean, Median, and Mode
+
 _Note:_ Values have to be typed as numbers, not strings, and Show As is in *record* mode
 
 Where "Rate" is the column with number values within a record. See the example array below.
 
-**Min** 
+###Min 
 
 `sort(row.record.cells.Rate.value)[0]`
 
-**Max* *
+###Max
 
 `reverse(sort(row.record.cells.Rate.value))[0]`
 
-**Mean**
+###Mean
 
 _Optional:_ `ceil()` rounds up to nearest integer
 
 `ceil(sum(row.record.cells.Rate.value)/length(row.record.cells.Rate.value))`
 
-**Mode**
+###Mode
 
 Gets array value with position of highest facet count
 
@@ -38,7 +40,7 @@ Gets index of array value with the facet count of the highest number
 
 _indexOf(toString(facetCount(row.record.cells.Rate.value, "value", "Rate")),toString(reverse(sort(facetCount(row.record.cells.Rate.value, "value", "Rate")))[0]))_
 
-**Median**
+###Median
 
 row.record.cells.Rate.value[length(row.record.cells.Rate.value)/2]
 
@@ -52,7 +54,7 @@ Gets half of the length of the array
 
 `length(row.record.cells.Rate.value)/2`
 
-**Example Array** 
+###Example Array 
 
 `row.record.cells.Rate.value` = 
 
