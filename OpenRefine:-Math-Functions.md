@@ -1,6 +1,8 @@
 # OpenRefine: Math Functions
 
-The Chicago Tribute created an extension for statistical calculations in OpenRefine, however extension can prevent OpenRefine from launching. Here are some workarounds using native GREL functions.
+The Chicago Tribute has created an extension for statistical calculations in OpenRefine ([Refine-Stats](https://github.com/sparkica/refine-stats)). However, regardless of whether this directory was installed in the OSX '~Library/Application Support/OpenRefine/extensions' or '/Applications/OpenRefine.app/Contents/Resources/webapp/extensions', installing this extension prevented OpenRefine from launching. 
+
+Here are some workarounds using native GREL functions.
 
 ## Min, Max, Mean, Median, and Mode
 
