@@ -58,7 +58,7 @@ Finds highest number of this array
 
 Gets index of array value with the facet count of the highest number
 
-_indexOf(toString(facetCount(row.record.cells.Rate.value, "value", "Rate")),toString(reverse(sort(facetCount(row.record.cells.Rate.value, "value", "Rate")))[0]))_
+`indexOf(toString(facetCount(row.record.cells.Rate.value, "value", "Rate")),toString(reverse(sort(facetCount(row.record.cells.Rate.value, "value", "Rate")))[0]))`
 
 ### Example Array 
 
