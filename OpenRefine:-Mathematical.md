@@ -44,7 +44,7 @@ Gets half of the length of the array
 
 ### Mode
 
-_Note:_ Sometimes this function can throw an "Out of Bounds Exception" error. Unknown at this time way this happens.
+_Note:_ When working with on particularly large dataset (361 Records, 86,250 Rows) the function below threw "Out of Bounds Exception" errors for 81 records. Unknown why. Remedied this by parsing out just those 81 records, using the function below to successfully transform all but 43 records, and then manually entering the value of the highest Text Facet for each record.
 
 Gets array value with position of highest facet count
 
