@@ -44,6 +44,8 @@ Gets half of the length of the array
 
 ### Mode
 
+_Note:_ Sometimes this function can throw an "Out of Bounds Exception" error. Unknown at this time way this happens.
+
 Gets array value with position of highest facet count
 
 `reverse(sort(row.record.cells.Rate.value))[indexOf(toString(facetCount(row.record.cells.Rate.value, "value", "Rate")),toString(reverse(sort(facetCount(row.record.cells.Rate.value, "value", "Rate")))[0]))]`
