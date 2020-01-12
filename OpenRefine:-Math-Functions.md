@@ -1,12 +1,14 @@
 # OpenRefine: Math Functions
 
+## [GREL Math Functions](https://github.com/OpenRefine/OpenRefine/wiki/GREL-Math-Functions)
+
+## Statistics: Min, Max, Mean, Median, and Mode
+
 The Chicago Tribute created an extension for statistical calculations in OpenRefine ([Refine-Stats](https://github.com/sparkica/refine-stats)). 
 
 However, regardless of whether this extension was installed in OSX `~Library/Application Support/OpenRefine/extensions` or `/Applications/OpenRefine.app/Contents/Resources/webapp/extensions`, it prevented OpenRefine from launching. 
 
 Here are some workarounds using native GREL functions.
-
-## Min, Max, Mean, Median, and Mode
 
 _Note:_ Values have to be typed as numbers, not strings, and Show As is in *record* mode
 
