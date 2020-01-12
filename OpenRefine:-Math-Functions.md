@@ -26,7 +26,7 @@ _Optional:_ `ceil()` rounds up to nearest integer
 
 `ceil(sum(row.record.cells.Rate.value)/length(row.record.cells.Rate.value))`
 
-###Median
+### Median
 
 row.record.cells.Rate.value[length(row.record.cells.Rate.value)/2]
 
