@@ -1,5 +1,7 @@
 # OpenRefine: Math Functions
 
+The Chicago Tribute created an extension for statistical calculations in OpenRefine, however extension can prevent OpenRefine from launching. Here are some workarounds using native GREL functions.
+
 ## Min, Max, Mean, Median, and Mode
 
 _Note:_ Values have to be typed as numbers, not strings, and Show As is in *record* mode
