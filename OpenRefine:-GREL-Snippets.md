@@ -424,19 +424,3 @@ _Result_
 `[not transformed]`
 
 `[not transformed]`
-
-## Find Min and Max Number Values for each Record
-
-_Note:_ values have to be typed as numbers, not strings
-
-Returns an array of number for each record
-`row.record.cells.Rate.value`
-
-Sorts the array
-`sort(row.record.cells.Rate.value)`
-
-Gets Min
-`sort(row.record.cells.Rate.value)[0]`
-
-Gets Max
-`reverse(sort(row.record.cells.Rate.value))[0]`
