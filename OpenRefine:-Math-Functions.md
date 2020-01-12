@@ -1,6 +1,6 @@
 # OpenRefine: Math Functions
 
-The Chicago Tribute has created an extension for statistical calculations in OpenRefine ([Refine-Stats](https://github.com/sparkica/refine-stats)). 
+The Chicago Tribute created an extension for statistical calculations in OpenRefine ([Refine-Stats](https://github.com/sparkica/refine-stats)). 
 
 However, regardless of whether this extension was installed in OSX `~Library/Application Support/OpenRefine/extensions` or `/Applications/OpenRefine.app/Contents/Resources/webapp/extensions`, it prevented OpenRefine from launching. 
 
