@@ -1,5 +1,9 @@
 # General Tutorials and OtherResources for OpenRefine
 
+**OpenRefine Downloads**
+
+[Downloads, Other Distributions, and Extensions](http://openrefine.org/download.html)
+
 **OpenRefine wiki**
 
 [OpenRefine wiki: Home](https://github.com/OpenRefine/OpenRefine/wiki)
