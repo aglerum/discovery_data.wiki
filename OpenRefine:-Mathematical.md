@@ -16,9 +16,13 @@ Where "Rate" is the column with number values within a record. See the example a
 
 ### Min 
 
+`min(number d1, number d2)`
+
 `sort(row.record.cells.Rate.value)[0]`
 
 ### Max
+
+`max(number d1, number d2)`
 
 `reverse(sort(row.record.cells.Rate.value))[0]`
 
