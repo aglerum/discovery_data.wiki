@@ -24,6 +24,16 @@ _Example_
 
 `diff(value, cells['Start Date'].value, "days")`
 
+### Using the different in date/times, convert to "X hours X minutes" phrase
+
+Given two column, one with the difference in hours (**Num_Hours**) and the other with the difference in minutes (**Num_Minutes**) which is the column that this new column is based on.
+
+`if(cells.Num_Hours.value = 0,'',toString(cells.Num_Hours.value))  + if(cells.Num_Hours.value == 1,' hour ',' hours ') + if (mod(value,60) == 0,'',toString(mod(value,60)) + ' minutes') `
+
+_Example_
+
+if **Num_Hours** = `1` and **Num_Minutes** = `90`, the GREL above returns `1 hour 30 minutes`
+
 ## Get Date Part
 
 See OpenRefine wiki for supported units.
