@@ -7,10 +7,8 @@ See OpenRefine wiki for all [Date Function](https://github.com/OpenRefine/OpenRe
 See OpenRefine wiki for the list of pattern letters.
 
 _Pattern_
+
 `toDate(o, boolean month_first / format1, format2, ... )`
-
-_Example_
-
 
 ## Difference between Given Date/Times
 
@@ -24,7 +22,7 @@ _Example_
 
 `diff(value, cells['Start Date'].value, "days")`
 
-### Using the different in date/times, convert to "X hours X minutes" phrase
+### Using the difference in date/times, convert to "X hours X minutes" phrase
 
 Given two column, one with the difference in hours (**Num_Hours**) and the other with the difference in minutes (**Num_Minutes**) which is the column that this new column is based on.
 
