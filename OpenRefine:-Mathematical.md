@@ -61,11 +61,11 @@ This method uses a list of the value array of each record. After the list has be
 _Based on:_ [Facet and Count duplicate patterns found in a cell value at each row](https://github.com/OpenRefine/OpenRefine/wiki/Recipes)
 
 `from sets import Set`
-`def countDuplicatesInList(Record_Rate_Sorted):`
+`def countFacetInList(Record_Rate_Sorted):`
    `uniqueSet = Set(item for item in Record_Rate_Sorted)`
    `return [(item, Record_Rate_Sorted.count(item)) for item in uniqueSet]`
 
-`v = countDuplicatesInList(value.split(","))`
+`v = countFacetInList(value.split(","))`
  
 `maxCount = max(v, key = lambda x: x[1]) `
 
