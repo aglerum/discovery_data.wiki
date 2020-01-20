@@ -60,9 +60,9 @@ _Based on:_ [Facet and Count duplicate patterns found in a cell value at each ro
 
 `from sets import Set`
 `# function to show count of Duplicates in a List returning an array`
-`def countDuplicatesInList(Day_Rate_Low_High):`
-   `uniqueSet = Set(item for item in Day_Rate_Low_High)`
-   `return [(item, Day_Rate_Low_High.count(item)) for item in uniqueSet]`
+`def countDuplicatesInList(Record_Rate_Sorted):`
+   `uniqueSet = Set(item for item in Record_Rate_Sorted)`
+   `return [(item, Record_Rate_Sorted.count(item)) for item in uniqueSet]`
 
 `v = countDuplicatesInList(value.split(","))`
  
