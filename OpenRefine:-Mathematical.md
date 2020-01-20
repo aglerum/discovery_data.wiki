@@ -16,7 +16,7 @@ There are a few native GREL functions, however they can only take two number val
 
 Here are some workarounds using GREL and Jython.
 
-_Note:_ Values have to be typed as numbers, not strings, and Show As is in *record* mode. See [OpenRefine: Arrays](OpenRefine:-Arrays) for functions that convert arrays to strings and vice versa.
+_Note:_ Values have to be typed as numbers, not strings, and Show As is in *record* mode. See [[OpenRefine:-Arrays]] for functions that convert arrays to strings and vice versa.
 
 These functions are illustrating when "Rate" is the column with number values within a record. See the example array below.
 
