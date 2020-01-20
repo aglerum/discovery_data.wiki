@@ -14,31 +14,9 @@ There are a few native GREL functions, however they can only take two number val
 
 `max(number d1, number d2)`
 
-## Convert from arrays to strings and strings to arrays
-
-### Convert sorted array into a string 
-
-`sort(value).join(",")`
-
-### Convert a string list into an array
-
-value = 47,48,48,49,49,49,50,50,50 [etc.]
-
-`value.split(",")`
-
-Array elements output as strings: 
-
-`[ "47", "48", "48", "49", "49", "49", "50", "50", etc.]`
-
-`forEach(value.split(","), e, toNumber(e)))/length(forEach(value.split(","), e, toNumber(e))`
-
-Array elements output as numbers: 
-
-`[ 47, 48, 48, 49, 49, 49, 50, 50, etc.]`
-
 Here are some workarounds using GREL and Jython.
 
-_Note:_ Values have to be typed as numbers, not strings, and Show As is in *record* mode
+_Note:_ Values have to be typed as numbers, not strings, and Show As is in *record* mode. See [OpenRefine: Arrays](OpenRefine:-Arrays) for functions that convert arrays to strings and vice versa.
 
 These functions are illustrating when "Rate" is the column with number values within a record. See the example array below.
 
