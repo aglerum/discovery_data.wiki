@@ -71,3 +71,17 @@ _Based on:_ [Facet and Count duplicate patterns found in a cell value at each ro
 `maxCount = max(v, key = lambda x: x[1]) `
 
 `return maxCount[0]`
+
+## Split arrays by mode into top and bottom arrays
+
+_Note: _This is assuming a column named Mode with the array's mode values. 
+
+value = a string list, i.e. 47,48,48,49,49,49,50,50,50 [etc.]
+
+### Top Array (Mode and higher)
+
+`slice(value, indexOf(value, toString(cells.Mode.value)))`
+
+### Bottom Mode (Less than Mode)
+
+`slice(value, 0, indexOf(value, toString(cells.Mode.value)))`
