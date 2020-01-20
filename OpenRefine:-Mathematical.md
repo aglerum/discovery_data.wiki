@@ -14,7 +14,7 @@ There are a few native GREL functions, however they can only take two number val
 
 `max(number d1, number d2)`
 
-Here are some workarounds using GREL and Jython.
+## Statistics using GREL and Jython
 
 _Note:_ Values have to be typed as numbers, not strings, and Show As is in *record* mode. See [[OpenRefine:-Arrays]] for functions that convert arrays to strings and vice versa.
 
