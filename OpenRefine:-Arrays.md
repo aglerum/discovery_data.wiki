@@ -8,15 +8,17 @@
 
 `sort(value).join(",")`
 
-### Convert a string list into an array
+### Convert a string list into an array of strings
 
-value = 47,48,48,49,49,49,50,50,50 [etc.]
+value = `47,48,48,49,49,49,50,50,50 [etc.]`
 
 `value.split(",")`
 
 Array elements output as strings: 
 
 `[ "47", "48", "48", "49", "49", "49", "50", "50", etc.]`
+
+### Convert a string list into an array of numbers
 
 `forEach(value.split(","), e, toNumber(e)))/length(forEach(value.split(","), e, toNumber(e))`
 
