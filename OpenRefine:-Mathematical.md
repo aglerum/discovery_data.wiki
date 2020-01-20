@@ -8,21 +8,23 @@ The Chicago Tribute created an extension for statistical calculations in OpenRef
 
 However, regardless of whether this extension was installed in OSX `~Library/Application Support/OpenRefine/extensions` or `/Applications/OpenRefine.app/Contents/Resources/webapp/extensions`, it prevented OpenRefine from launching. 
 
-Here are some workarounds using native GREL functions.
+There are a few native GREL functions, however they can only take two number values:
+
+`min(number d1, number d2)`
+
+`max(number d1, number d2)`
+
+Here are some workarounds using GREL and Jython.
 
 _Note:_ Values have to be typed as numbers, not strings, and Show As is in *record* mode
 
-Where "Rate" is the column with number values within a record. See the example array below.
+These functions are illustrating when "Rate" is the column with number values within a record. See the example array below.
 
 ### Min 
-
-`min(number d1, number d2)`
 
 `sort(row.record.cells.Rate.value)[0]`
 
 ### Max
-
-`max(number d1, number d2)`
 
 `reverse(sort(row.record.cells.Rate.value))[0]`
 
@@ -50,11 +52,11 @@ Gets half of the length of the array
 
 This method uses a list of the value array of each record. After the list has been created, all but the first row f each record can be removed. This is especially helpful when working with large data sets.
 
-1.Create a sorted list of each record's value
+**Create a sorted list of each record's value**
 
 `sort(row.record.cells.Rate.value).join(\",\")`
 
-2.Use Jython to find the highest count for each element
+**Transform using Jython to find the highest count for each element**
 
 _Based on:_ [Facet and Count duplicate patterns found in a cell value at each row](https://github.com/OpenRefine/OpenRefine/wiki/Recipes)
 
