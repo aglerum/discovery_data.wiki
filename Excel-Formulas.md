@@ -1,5 +1,24 @@
 # Excel Formulas
 
+## Conditional Highlighting
+
+### Highlight rows if column A value is even or odd
+
+1. Select dataset
+2. Create a new rule using this formula:
+
+_Even_
+
+`=MOD($A1, 2)=1`
+
+_Odd_
+
+`=MOD($A1, 2)=0`
+
+### Highlight rows when the value changes
+
+`=$A3<>$A2`
+
 ## Concatenate corresponding cell contents if another column contains same value
 
 Adapted from [How to concatenate cells if same value exists in another column in Excel](https://www.extendoffice.com/documents/excel/3153-excel-concatenate-if-same-value.html).
