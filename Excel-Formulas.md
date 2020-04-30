@@ -124,3 +124,29 @@ _&a1&_ is the column with the text values
 A1 is the text to convert
 
 `=LOWER(LEFT(A1)) & MID(SUBSTITUTE(PROPER(A1),"_",""),2,LEN(A1))`
+
+## Extract Numbers from String
+
+_Example:_
+
+`UFHHC GEN55766`
+
+_Formula:_
+
+`=RIGHT(A2,LEN(A2)-MIN(FIND({0,1,2,3,4,5,6,7,8,9},A2&"0123456789"))+1)`
+
+_Result:_
+
+`5766`
+
+## Extract Text from String
+
+_Example:_
+
+`UFHHC GEN55766`
+
+`=LEFT(A2,MIN(FIND({0,1,2,3,4,5,6,7,8,9},A2&"0123456789"))-1)`
+
+_Result:_
+
+`UFHHC GEN`
