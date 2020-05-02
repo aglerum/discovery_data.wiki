@@ -84,3 +84,25 @@ value = a string list, i.e. 47,48,48,49,49,49,50,50,50 [etc.]
 ### Bottom Mode (Less than Mode)
 
 `slice(value, 0, indexOf(value, toString(cells.Mode.value)))`
+
+## Number to String without Scientific Notation
+
+_Example_
+
+value = `10285214` (as Number)
+
+_GREL_
+
+toString(value)
+
+_Result_
+
+`1.0285214E7`
+
+_GREL_
+
+`value.floor().toString()`
+
+_Result_
+
+`10285214` as String
