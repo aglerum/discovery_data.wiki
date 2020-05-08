@@ -12,6 +12,13 @@ See the OpenRefine wiki for an overview of [General Refine Expression Language](
 
 `rowIndex+1`
 
+## Parsing into Sections
+
+After creating a column using `rowIndex+1` above, create a column based on the row index numbers using this GREL:
+
+`if(value < 1001,'Section 1',if(and(value > 1000, value < 2001),'Section 2',if(and(value > 2000, value < 3001),'Section 3',if(and(value > 3000, value < 4001),'Section 4',if(and(value > 4000, value < 5001),'Section 5',if(and(value > 5000, value < 6001),'Section 6',if(and(value > 6000, value < 7001),'Section 7',if(and(value > 7000, value < 8001),'Section 8',if(and(value > 8000, value < 9001),'Section 9',if(and(value > 9000, value < 10001),'Section 10',''))))))))))`
+
+
 ## Filling Null Values within a Record (i.e. "fill up")
 
 _Original Table_
