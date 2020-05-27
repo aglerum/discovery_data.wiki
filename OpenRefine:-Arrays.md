@@ -25,3 +25,24 @@ Array elements output as strings:
 Array elements output as numbers: 
 
 `[ 47, 48, 48, 49, 49, 49, 50, 50, etc.]`
+
+### Join a particular range of array elements
+
+_Source_
+
+`Record 1, Row 1: $$aFTaSU$$bFSUER$$cERBK$$hQA278.2$$i.D7 1998eb$$m(ONLINE)`
+`Record 1, Row 2: $$a(Source)B0003277- 687`
+`Record 1, Row 3: $$a(FTaSU)WileyOnline20200514`
+
+_GREL_
+
+Only joins `row.record.cells.HOL_TEXT.value[1]` through `row.record.cells.HOL_TEXT.value[2]` (i.e. rows 2 and 3)
+
+`sort(row.record.cells.HOL_TEXT.value.get(1,2)).join("; ")`
+
+_Result_
+
+`Record 1, Row 1: $$a(FTaSU)WileyOnline20200514; $$a(Source)B0003277- 687`
+`Record 1, Row 2: $$a(FTaSU)WileyOnline20200514; $$a(Source)B0003277- 687`
+`Record 1, Row 3: $$a(FTaSU)WileyOnline20200514; $$a(Source)B0003277- 687`
+
