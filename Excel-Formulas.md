@@ -15,7 +15,9 @@ _Odd_
 
 `=MOD($A1, 2)=0`
 
-### Highlight rows when the value changes
+### Highlight values when the value changes
+
+#### Highlight the last value when it is different from the following
 
 `=$A3<>$A2`
 
