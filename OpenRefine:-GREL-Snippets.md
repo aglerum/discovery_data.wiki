@@ -169,7 +169,7 @@ _Result String_
 
 `S68 1956$$t2`
 
-_Update:_ This refinement, inputing class values for the following subfield, seems to address the issues above.
+_Update:_ This refinement, inputing class values for the following subfield, seems to be an improvement, but still does not address the issues above.
 
 _GREL_
 
