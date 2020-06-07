@@ -174,6 +174,10 @@ Workaround: Strip subsequent subfields using this pattern.
 1. Filter by `contains(value,'$$')`, select true.
 2. Get the substring before the delimiter: `substring(value,0,indexOf(value,'$$'))`.
 
+Or better yet, achieve the same thing using a conditional/
+
+`if(contains(value,'$$'),substring(value,0,indexOf(value,'$$')),value)`
+
 ### Parse out interior string plus conditional
 
 _Original String_
