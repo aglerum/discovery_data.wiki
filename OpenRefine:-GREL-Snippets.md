@@ -169,19 +169,10 @@ _Result String_
 
 `S68 1956$$t2`
 
-_Update:_ This refinement, inputing class values for the following subfield, seems to be an improvement, but still does not address all of the issues above.
+Workaround: Strip subsequent subfields using this pattern.
 
-_Original String_
-
-`$$aFTaSU$$bFSUSC$$cGEN$$hQA372$$i.B58 1969$$t2$$xWithdrawn`
-
-_GREL_
-
-`value.match(/(.*)(.*\${2}i{1})(.*)(\${2}[mtxyz]{1})(.*)/)[2]`
-
-_Result String_
-
-`.B58 1969$$t2`
+1. Filter by `contains(value,'$$')`, select true.
+2. Get the substring before the delimiter: `substring(value,0,indexOf(value,'$$'))`.
 
 ### Parse out interior string plus conditional
 
