@@ -169,6 +169,12 @@ _Result String_
 
 `S68 1956$$t2`
 
+_Update:_ This refinement, inputing class values for the following subfield, seems to address the issues above.
+
+_GREL_
+
+`value.match(/(.*\${2}i{1})(.*)(\${2}[mxyz]{1})?/)[1]`
+
 ### Parse out interior string plus conditional
 
 _Original String_
