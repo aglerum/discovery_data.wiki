@@ -169,11 +169,19 @@ _Result String_
 
 `S68 1956$$t2`
 
-_Update:_ This refinement, inputing class values for the following subfield, seems to be an improvement, but still does not address the issues above.
+_Update:_ This refinement, inputing class values for the following subfield, seems to be an improvement, but still does not address all of the issues above.
+
+_Original String_
+
+`$$aFTaSU$$bFSUSC$$cGEN$$hQA372$$i.B58 1969$$t2$$xWithdrawn`
 
 _GREL_
 
-`value.match(/(.*\${2}i{1})(.*)(\${2}[mxyz]{1})?/)[1]`
+`value.match(/(.*)(.*\${2}i{1})(.*)(\${2}[mtxyz]{1})(.*)/)[2]`
+
+_Result String_
+
+`.B58 1969$$t2`
 
 ### Parse out interior string plus conditional
 
