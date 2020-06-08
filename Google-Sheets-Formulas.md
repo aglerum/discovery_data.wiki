@@ -8,10 +8,28 @@
 
 ### If number value is even
 
-`ISEVEN(value)`
+_For just one cell_
+
+`=ISEVEN(value)`
+
+`=ISEVEN(A2)`
+
+_For a range of selected cells_
+
+If range is C2:C657:
+
+`=ISEVEN(C2:C657)`
 
 ### If number value is odd
 
-`ISODD(value)`
+_For just one cell_
+
+`=ISODD(value)`
+
+_For a range of selected cells_
+
+If range is C2:C657:
+
+`=ISODD(C2:C657)`
 
 Even and odd formulas taken from [How to Use ISEVEN Function in Google Sheets, Formula Examples](https://infoinspired.com/google-docs/spreadsheet/iseven-function-in-google-sheets/)
