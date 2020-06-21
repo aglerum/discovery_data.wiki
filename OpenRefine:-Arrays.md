@@ -33,7 +33,9 @@ Array elements output as numbers:
 _Source_
 
 `Record 1, Row 1: $$aFTaSU$$bFSUER$$cERBK$$hQA278.2$$i.D7 1998eb$$m(ONLINE)`
+
 `Record 1, Row 2: $$a(Source)B0003277- 687`
+
 `Record 1, Row 3: $$a(FTaSU)WileyOnline20200514`
 
 _GREL_
