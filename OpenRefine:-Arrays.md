@@ -6,8 +6,6 @@
 
 ### Convert sorted array into a string 
 
-Apply this GREL while in **records** mode.
-
 `sort(value).join(",")`
 
 ### Convert a string list into an array of strings
@@ -29,6 +27,8 @@ Array elements output as numbers:
 `[ 47, 48, 48, 49, 49, 49, 50, 50, etc.]`
 
 ### Join a particular range of array elements
+
+Apply this GREL while in **records** mode.
 
 _Source_
 
