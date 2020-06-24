@@ -155,3 +155,45 @@ This query retrieved a list of bib numbers where the record had a faculty public
 `FROM sb.u01z00r_ext`
 
 `WHERE z00r_field_code = '590' AND z00r_text LIKE '%$FTaSU' AND lower(z00r_text) LIKE '%faculty publication%';`
+
+# From Mark Lopez's Archive
+
+## Item Status Total Loan Counts FY
+
+`/* `
+
+`Date format: DD-MON-YY`
+
+`FSULC = FST15`
+
+`FSUSC = FDS15`
+
+`FSURV = FSS15`
+
+`FSUDR = FDR15`
+
+`FSUEN = FEN15`
+
+`*/`
+
+`SELECT sb.al_item_stat.DESCP, COUNT(*)`
+
+`FROM sb.al_circ_events`
+
+`INNER JOIN sb.al_item_stat`
+
+`ON sb.al_item_stat.ITEM_STAT = sb.al_circ_events.ITEM_STAT`
+
+`WHERE sb.al_item_stat.GRPID = 'FST15'`
+
+`AND sb.al_circ_events.sub_lib = 'FSULC'`
+
+`AND sb.al_circ_events.event_type`
+
+`LIKE '5%'`
+
+`AND sb.al_circ_events.event_date_time >= '01-JUL-17'`
+
+`AND sb.al_circ_events.event_date_time < '01-JUL-18'`
+
+`GROUP BY sb.al_item_stat.DESCP;`
