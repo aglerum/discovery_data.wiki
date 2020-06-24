@@ -156,6 +156,26 @@ This query retrieved a list of bib numbers where the record had a faculty public
 
 `WHERE z00r_field_code = '590' AND z00r_text LIKE '%$FTaSU' AND lower(z00r_text) LIKE '%faculty publication%';`
 
+## Check if Holdings, Items, and Orders Remain on Obsolete Sublibrary Codes
+
+`SELECT sb.al_hol_locn.bib_doc_num, sb.al_hol_locn.hol_doc_num, sb.al_hol_locn.sub_lib, sb.al_hol_locn.coll, sb.al_hol_locn.coll, sb.al_hol_sta.sta_value, sb.al_items.barcode, sb.al_items.ips, sb.al_orders.ord_stat`
+
+`FROM sb.al_hol_locn`
+
+`LEFT OUTER JOIN sb.al_hol_sta`
+
+    `ON sb.al_hol_sta.hol_doc = sb.al_hol_locn.hol_doc_num`
+
+`LEFT OUTER JOIN sb.al_items`
+
+   `ON sb.al_items.hol_doc_num = sb.al_hol_locn.hol_doc_num`
+
+`LEFT OUTER JOIN sb.al_orders`
+
+   `ON sb.al_orders.adm_doc_num = sb.al_items.adm_doc_num`
+
+`WHERE sb.al_hol_locn.sub_lib = 'FSINF';`
+
 # From Mark Lopez's Archive
 
 ## Item Status Total Loan Counts FY
