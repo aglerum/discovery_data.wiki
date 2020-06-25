@@ -1,6 +1,6 @@
 # SQL Queries  (in no particular order)
 
-## Parse TEXT into Subfields
+## Parse TEXT into "Starts With" Subfields
 
 `SELECT sb.U01Z00R_856.Z00R_DOC_NUMBER, sb.U01Z00R_856.Z00R_FIELD_CODE,`
 
