@@ -206,7 +206,7 @@ _Result_
 
 Null, since that was the existing value. In practice the column to be populated is faceted for blanks cells only.
 
-### Parse out interior string plus conditional
+## Parse out interior string plus conditional
 
 _Original String_
 
