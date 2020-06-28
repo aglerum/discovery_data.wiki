@@ -210,7 +210,7 @@ _Note:_ Verify the transformation. Results can vary with repeated subfield codes
 
 After parsing out subfield string (into SUBFIELD_Z column), remove that subfield string from the source column (SUBFIELD_U). 
 
-_Note:_ The column with the parsed values needs to be facet by blank and set to false (i.e., the replace only effective if values are present.)
+_Note:_ The column with the parsed values needs to be facet by blank and set to false. The replace is only effective if values are present otherwise the source values are nulled out.
 
 `if(contains(value,'$$z'),replace(value, cells.SUBFIELD_Z.value,''),value)`
 
