@@ -115,6 +115,8 @@ _Result String_
 
 ## Parse Subfields in Aleph Sequential
 
+See **Better Solution** below.
+
 _Original String_
 
 `$$affmfgc$$bGCUMN$$cMAIN$$hHF5387$$i.B6 1997$$xnoc2`
@@ -177,6 +179,32 @@ Workaround: Strip subsequent subfields using this pattern.
 Or better yet, achieve the same thing using a conditional/
 
 `if(contains(value,'$$'),substring(value,0,indexOf(value,'$$')),value)`
+
+### **Better Solution**
+
+Check if regex pattern matches the source string. If so, then select one substring else the existing value.
+
+_GREL_
+
+`if(cells.SUBFIELD_U.value == cells.SUBFIELD_U.value.match(/(\${2}u.*\${2}y.*\${2}x.*\${2}z.*)/)[0],cells.SUBFIELD_U.value.match(/(\${2}u.*)(\${2}y.*)(\${2}x.*)(\${2}z.*)/)[3],value)`
+
+SUBFIELD_U
+
+_Regex pattern matches the source string_
+
+`$$uhttp://search.ebscohost.com/login.aspx?authtype=ip,uid&profile=ehost&defaultdb=gnh$$yConnect Now$$xdb-ebsco$$zLicense limits access to current students, staff, and faculty of the University of Florida.`
+
+_Result_
+
+`$$zLicense limits access to current students, staff, and faculty of the University of Florida.`
+
+_Regex pattern matches the source string does not match the source string_
+
+$$uhttp://ovidsp.ovid.com/ovidweb.cgi?T=JS&NEWS=n&CSC=Y&PAGE=booktext&D=books&AN=02070851$&XPATH=/PG(0)$$zAccess restricted: Dal users only.$$zPlease use Logoff to exit.$$zUnlimited access available.
+
+_Result_
+
+Null, since that was the existing value. In practice the column to be populated is faceted for blanks cells only.
 
 ### Parse out interior string plus conditional
 
