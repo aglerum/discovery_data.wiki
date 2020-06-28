@@ -184,11 +184,11 @@ Or better yet, achieve the same thing using a conditional/
 
 Check if regex pattern matches the source string. If so, then select one substring else the existing value.
 
+SUBFIELD_U is the source column; SUBFIELD_Z is the transformed column. 
+
 _GREL_
 
 `if(cells.SUBFIELD_U.value == cells.SUBFIELD_U.value.match(/(\${2}u.*\${2}y.*\${2}x.*\${2}z.*)/)[0],cells.SUBFIELD_U.value.match(/(\${2}u.*)(\${2}y.*)(\${2}x.*)(\${2}z.*)/)[3],value)`
-
-SUBFIELD_U
 
 _Regex pattern matches the source string_
 
@@ -205,6 +205,10 @@ $$uhttp://ovidsp.ovid.com/ovidweb.cgi?T=JS&NEWS=n&CSC=Y&PAGE=booktext&D=books&AN
 _Result_
 
 Null, since that was the existing value. In practice the column to be populated is faceted for blanks cells only.
+
+After parsing out subfield string (into SUBFIELD_Z column), remove that subfield string from the source column (SUBFIELD_U).
+
+`if(contains(value,'$$z'),replace(value, cells.SUBFIELD_Z.value,''),value)`
 
 ## Parse out interior string plus conditional
 
