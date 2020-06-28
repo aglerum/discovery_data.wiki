@@ -212,6 +212,18 @@ After parsing out subfield string (into SUBFIELD_Z column), remove that subfield
 
 `if(contains(value,'$$z'),replace(value, cells.SUBFIELD_Z.value,''),value)`
 
+This GREL parse out consecutive subfield strings:
+
+`if(cells.SUBFIELD_U.value == cells.SUBFIELD_U.value.match(/(\${2}u.*\${2}z.*\${2}z.*\${2}z.*)/)[0],join(cells.SUBFIELD_U.value.match(/(\${2}u.*)(\${2}z.*)(\${2}z.*)(\${2}z.*)/).get(1,4),''),value)`
+
+_Source_
+
+`$$uhttp://ovidsp.ovid.com/ovidweb.cgi?T=JS&NEWS=n&CSC=Y&PAGE=booktext&D=books&AN=02070851$&XPATH=/PG(0)$$zAccess restricted: Dal users only.$$zPlease use Logoff to exit.$$zUnlimited access available.`
+
+_Result_
+
+`$$zAccess restricted: Dal users only.$$zPlease use Logoff to exit.$$zUnlimited access available.`
+
 ## Parse out interior string plus conditional
 
 _Original String_
