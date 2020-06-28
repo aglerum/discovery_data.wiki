@@ -206,6 +206,8 @@ _Result_
 
 Null, since that was the existing value. In practice the column to be populated is faceted for blanks cells only.
 
+_Note:_ Verify the transformation. Results can vary with repeated subfield codes.
+
 After parsing out subfield string (into SUBFIELD_Z column), remove that subfield string from the source column (SUBFIELD_U).
 
 `if(contains(value,'$$z'),replace(value, cells.SUBFIELD_Z.value,''),value)`
