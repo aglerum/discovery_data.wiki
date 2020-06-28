@@ -208,7 +208,9 @@ Null, since that was the existing value. In practice the column to be populated 
 
 _Note:_ Verify the transformation. Results can vary with repeated subfield codes.
 
-After parsing out subfield string (into SUBFIELD_Z column), remove that subfield string from the source column (SUBFIELD_U).
+After parsing out subfield string (into SUBFIELD_Z column), remove that subfield string from the source column (SUBFIELD_U). 
+
+_Note:_ The column with the parsed values needs to be facet by blank and set to false (i.e., the replace only effective if values are present.)
 
 `if(contains(value,'$$z'),replace(value, cells.SUBFIELD_Z.value,''),value)`
 
