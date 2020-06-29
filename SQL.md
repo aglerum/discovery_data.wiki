@@ -15,7 +15,15 @@ FROM sb.al_hol_locn
 LEFT OUTER JOIN sb.al_items ON sb.al_hol_locn.hol_doc_num = sb.al_items.hol_doc_num
 WHERE sb.al_hol_locn.sub_lib = 'FSULC';
 
-### Holdings and Barcode Limited to Call Number Base
+### Holdings Limited to 852 852 $h Class Number
+
+SELECT SB.u60z00r_852.z00r_doc_number HOL, SB.u60z00r_852.z00r_field_code TAG, SB.u60z00r_852.z00r_text FIELD, SB.al_hol_sta.sta_value STA
+FROM SB.u60z00r_852
+LEFT OUTER JOIN SB.al_hol_sta ON SB.al_hol_sta.hol_doc = SB.u60z00r_852.z00r_doc_number
+WHERE SB.u60z00r_852.z00r_text LIKE '$$aFTaSU$$bFSULC$$cPER$$h130%' 
+    OR SB.u60z00r_852.z00r_text LIKE '$$aFTaSU$$bFSULC$$cPER$$h370%';
+
+### Holdings and Barcode Limited to Item Call Number Base
 
 SELECT sb.al_hol_locn.hol_doc_num HOL, sb.al_hol_locn.sub_lib SUB_LIB, sb.al_hol_locn.coll COLL, sb.al_call_number.cn_display CALL_NUM
 FROM sb.al_hol_locn
