@@ -1,5 +1,19 @@
 # SQL Queries  (in no particular order)
 
+## Holdings and Barcode Inventory Limited to Call Number Base
+
+`SELECT sb.al_call_number.hol_doc_num HOL, sb.al_items.sub_lib SUB_LIB , sb.al_items.coll_code COLL ,sb.al_hol_sta.sta_value STA, sb.al_call_number.cn_display CALL_NUM, sb.al_items.barcode BARCODE, sb.al_items.ips IPS`
+
+`FROM sb.al_call_number`
+
+`LEFT OUTER JOIN sb.al_items ON sb.al_items.adm_doc_num = sb.al_call_number.adm_doc_num`
+
+`LEFT OUTER JOIN sb.al_hol_sta ON sb.al_hol_sta.hol_doc = sb.al_call_number.hol_doc_num`
+
+`WHERE sb.al_call_number.INST = 'FS' AND sb.al_call_number.cn_type = 1 AND (sb.al_call_number.cn_stem = '130' OR sb.al_call_number.cn_stem = '370')`
+
+`ORDER BY sb.al_call_number.cn_display;`
+
 ## Parse TEXT into "Starts With" Subfields
 
 `SELECT sb.U01Z00R_856.Z00R_DOC_NUMBER, sb.U01Z00R_856.Z00R_FIELD_CODE,`
