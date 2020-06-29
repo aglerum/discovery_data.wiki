@@ -1,6 +1,21 @@
 # SQL Queries  (in no particular order)
 
-## Holdings and Barcode Inventory Limited to Call Number Base
+## Inventories
+
+### Holdings only
+
+SELECT sb.al_hol_locn.hol_doc_num HOL, sb.al_hol_locn.sub_lib SUB_LIB, sb.al_hol_locn.coll COLL
+FROM sb.al_hol_locn
+WHERE sb.al_hol_locn.sub_lib = 'FSULC' AND sb.al_hol_locn.coll = 'PER' AND sb.al_hol_locn.ind_1 = '1';
+
+### Holdings and Barcode
+
+SELECT sb.al_hol_locn.hol_doc_num HOL, sb.al_hol_locn.sub_lib SUB_LIB, sb.al_hol_locn.coll COLL, sb.al_items.barcode
+FROM sb.al_hol_locn
+LEFT OUTER JOIN sb.al_items ON sb.al_hol_locn.hol_doc_num = sb.al_items.hol_doc_num
+WHERE sb.al_hol_locn.sub_lib = 'FSULC';
+
+### Holdings and Barcode Limited to Call Number Base
 
 SELECT sb.al_hol_locn.hol_doc_num HOL, sb.al_hol_locn.sub_lib SUB_LIB, sb.al_hol_locn.coll COLL, sb.al_call_number.cn_display CALL_NUM
 FROM sb.al_hol_locn
