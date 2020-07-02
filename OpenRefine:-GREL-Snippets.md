@@ -4,6 +4,8 @@ See the OpenRefine wiki for an overview of [General Refine Expression Language](
 
 ## Creating Indexes
 
+See this resource: [Creating Row and Record Indexes](https://kb.refinepro.com/2012/06/creating-row-and-record-index.html)
+
 ### Record Index
 
 `row.record.index`
@@ -11,6 +13,10 @@ See the OpenRefine wiki for an overview of [General Refine Expression Language](
 ### Row index
 
 `rowIndex+1`
+
+### Index of a row within a record
+
+`row.index - row.record.fromRowIndex+1`
 
 ## Parsing into Sections
 
