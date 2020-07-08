@@ -107,4 +107,10 @@ _Result String_
 
 _Note:_ This GREL only works when both Year and Month values are numbers, not text
 
-`if(cells["Month"].value < 7, "FY" + ((cells["Year"].value) - 1)\ + "-" + ((cells["Year"].value)) , "FY" + (cells["Year"].value) + "-" + (cells["Year"].value + 1))`
+Add a column based in the Year column using this GREL:
+
+`if(cells.Month.value < 7, "FY" + (value - 1) + "-" + (value) , "FY" + (value) + "-" + (value + 1))`
+
+_Result_
+
+`FY2019-2020`
