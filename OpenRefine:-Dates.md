@@ -102,3 +102,9 @@ _Complete GREL_
 _Result String_
 
 `2018-09-03`
+
+## Assigns Fiscal Year Based on Year and Month
+
+_Note:_ This GREL only works when both Year and Month values are numbers, not text
+
+`if(cells["Month"].value < 7, "FY" + ((cells["Year"].value) - 1)\ + "-" + ((cells["Year"].value)) , "FY" + (cells["Year"].value) + "-" + (cells["Year"].value + 1))`
