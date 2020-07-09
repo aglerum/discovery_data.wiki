@@ -50,3 +50,25 @@ _Result_
 `Record 1, Row 2: $$a(FTaSU)WileyOnline20200514; $$a(Source)B0003277- 687`
 `Record 1, Row 3: $$a(FTaSU)WileyOnline20200514; $$a(Source)B0003277- 687`
 
+## Get Value of Last Array
+
+_Source_
+
+`1;2'
+
+`1;2;3;4;5'
+
+`1'
+
+_GREL_ 
+
+`split(value,"||")[length(value.split(";"))-1]`
+
+_Result_
+
+`2`
+
+`5`
+
+`1`
+
