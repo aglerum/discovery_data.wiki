@@ -62,7 +62,7 @@ _Source_
 
 _GREL_ 
 
-`split(value,"||")[length(value.split(";"))-1]`
+`split(value,";")[length(value.split(";"))-1]`
 
 _Result_
 
