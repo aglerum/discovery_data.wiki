@@ -26,6 +26,26 @@ Array elements output as numbers:
 
 `[ 47, 48, 48, 49, 49, 49, 50, 50, etc.]`
 
+### Join multiple cells of a column in each record
+
+_Source_
+
+`Record 1, Row 1: CONV||20||20050408||FSU60||`
+
+`Record 1, Row 2: NCRD||20||20030807`
+
+`Record 1, Row 3: NUPD||20||20030930`
+
+`Record 1, Row 3: SBMERGE||20||20120623`
+
+_GREL_
+
+`sort(row.record.cells.CAT.value).join("; ")`
+
+-Result_
+
+`Record 1, Row 1: 
+
 ### Join a particular range of array elements
 
 Apply this GREL while in **records** mode.
