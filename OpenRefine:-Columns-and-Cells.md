@@ -51,3 +51,14 @@ The classic way to fix this in OpenRefine is to use "Transpose -> Columnize by k
 
 ![Screenshot 3](https://i.stack.imgur.com/l9OhT.png)
 
+_Annie's Notes_
+
+In Record mode, combine all values in a particular record's column using this GREL:
+
+`sort(row.record.cells.COLUMN-NAME.value).join("; ")`
+
+Then in Rows Mode, Facet the Record's index column by blank and delete those rows. 
+
+Only do this after combining the values for all columns, unless you can confirm that there is only one value for each record (i.e. a BIB number). The multiple values can then be split into individual columns if desired.
+
+
