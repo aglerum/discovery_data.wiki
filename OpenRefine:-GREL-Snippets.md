@@ -8,7 +8,7 @@ See this resource: [Creating Row and Record Indexes](https://kb.refinepro.com/20
 
 ### Record Index
 
-`row.record.index`
+`row.record.index+1`
 
 ### Row index
 
