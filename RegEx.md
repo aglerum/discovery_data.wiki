@@ -33,10 +33,6 @@ With this example, the 856 field has a $3 subfield followed by a $u subfield. Th
 
 ### Parse our particular subfield
 
-With the examples below, a Regex pattern is tested against a column of string values so that only the strings matching the pattern are transformed.
-
-STRING is the column being transformed into a column based on.
-
 _Source (STRING column)_
 
 `$$uhttp://search.ebscohost.com/login.aspx?authtype=ip,uid&profile=ehost&defaultdb=gnh$$yConnect Now$$xdb-ebsco$$zLicense limits access to current students, staff, and faculty of the University of Florida.`
