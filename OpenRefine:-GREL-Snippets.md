@@ -67,7 +67,7 @@ See this webpage on [Merging Datasets with Common Columns](https://blog.ouseful.
 
 ### Leading Zeroes
 
-`value.match(/(^0*)(\d*)/)[0]`
+`if(value.startsWith(value.match(/(^0*)(\d*)/)[0]),value.match(/(^0*)(\d*)/)[0],'')`
 
 ### Value Starts with String
 
