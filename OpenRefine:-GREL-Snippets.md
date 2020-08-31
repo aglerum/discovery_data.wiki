@@ -61,9 +61,13 @@ See this webpage on [Merging Datasets with Common Columns](https://blog.ouseful.
 
 ## Customized Facets
 
-### Contains Numbers
+### Contains Numbers (anywhere in the string)
 
 `isNotNull(value.match(/.*(\d).*/))`
+
+### Contains Letters (anywhere in the string)
+
+`isNotNull(value.match(/.*([A-Za-z]).*/))`
 
 ### Leading Zeroes
 
