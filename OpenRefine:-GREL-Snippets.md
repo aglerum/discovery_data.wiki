@@ -65,6 +65,10 @@ See this webpage on [Merging Datasets with Common Columns](https://blog.ouseful.
 
 `isNotNull(value.match(/.*(\d).*/))`
 
+### Leading Zeroes
+
+`value.match(/(^0*)(\d*)/)[0]`
+
 ### Value Starts with String
 
 `isNotNull(value.match(/^Title from.*/))`
