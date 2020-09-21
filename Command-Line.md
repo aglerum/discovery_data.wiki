@@ -46,7 +46,7 @@ Compress a directory
 `tar -cvzf usedit2.tar.gz /Users/Annie/Sites/devdesktop/usedit2`
 
 
-# Windows Terminal Commands
+# Windows Commands
 
 Change directory to the path of the files to be combined.
 
