@@ -48,7 +48,7 @@ Compress a directory
 
 # Windows Terminal Commands
 
-Change directory to the oath of the files to be combined.
+Change directory to the path of the files to be combined.
 
 ## Merge files
 
