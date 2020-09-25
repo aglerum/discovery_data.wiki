@@ -119,7 +119,7 @@ would be to concatenate these two columns in a single one.
 1. Selecting the column "name", *Add a column based on this column*
 2. Name it "Index"
 3. Use this GREL: `value + cells.year.value`
-4. Move this column to beginning.
+4. Move this column to the beginning.
 5. Blank it down.
 
 You will now have a single record per each unique index.
@@ -135,32 +135,3 @@ If not so already, change the Show As to Record mode.
 ### Example GREL to create the Index
 
 `value + cells.Year.value + cells.Month.value + cells.Date.value + cells.Fiscal_Year.value + cells.Addition_Withdraw.value + cells.Title_Volume.value + cells.Location.value + cells.Method.value + cells.Unit.value + cells.Acq_Type.value + cells.Vendor.value`
-
-## Remove ending substring
-
-_Original_
-
-`v.9, c.2`
-
-`Bd.4/1, c.2`
-
-`v.1 high, c.5`
-
-`fasc.2`
-
-`v.3, acc.`
-
-_GREL_
-`substring(value,0,indexOf(value,value.match(/(.*)(,\sc\.\d?)/)[1]))`
-
-_Result_
-
-`v.9`
-
-`Bd.4/1`
-
-`v.1 high`
-
-`[not transformed]`
-
-`[not transformed]`
