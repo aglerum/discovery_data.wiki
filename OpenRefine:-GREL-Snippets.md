@@ -384,3 +384,31 @@ _Referred column (Author_Last) value_
 
 `ALEXANDER`
 
+## Remove ending substring
+
+_Original_
+
+`v.9, c.2`
+
+`Bd.4/1, c.2`
+
+`v.1 high, c.5`
+
+`fasc.2`
+
+`v.3, acc.`
+
+_GREL_
+`substring(value,0,indexOf(value,value.match(/(.*)(,\sc\.\d?)/)[1]))`
+
+_Result_
+
+`v.9`
+
+`Bd.4/1`
+
+`v.1 high`
+
+`[not transformed]`
+
+`[not transformed]`
