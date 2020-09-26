@@ -71,7 +71,7 @@ See this webpage on [Merging Datasets with Common Columns](https://blog.ouseful.
 
 ### Contains Punctuation (anywhere in the string)
 
-'isNotNull(value.match(/.*([\\\^$\.\|\?\*\+\(\)\[\{~!@#%}":><`=;\/,\-']).*/))'
+'isNotNull(value.match(/.?\p{Punct}.?/))'
 
 ### Leading Zeroes
 
