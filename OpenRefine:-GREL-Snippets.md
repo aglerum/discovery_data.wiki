@@ -65,6 +65,10 @@ See this webpage on [Merging Datasets with Common Columns](https://blog.ouseful.
 
 `isNotNull(value.match(/.*(\d).*/))`
 
+### Contains Characters other than Numbers
+
+`isNull(value.match(/(\d*)/)[0])`
+
 ### Contains Letters (anywhere in the string)
 
 `isNotNull(value.match(/.*([A-Za-z]).*/))`
