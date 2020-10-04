@@ -40,7 +40,13 @@ _Source_
 
 _GREL_
 
+All elements of the array
+
 `sort(row.record.cells.CAT.value).join("; ")`
+
+Unique elements of the array
+
+`sort(uniques(row.record.cells.Institution.value)).join("; ")`
 
 -Result_
 
