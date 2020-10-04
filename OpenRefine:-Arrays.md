@@ -46,7 +46,7 @@ All elements of the array
 
 Unique elements of the array
 
-`sort(uniques(row.record.cells.Institution.value)).join("; ")`
+`sort(uniques(row.record.cells.CAT.value)).join("; ")`
 
 -Result_
 
