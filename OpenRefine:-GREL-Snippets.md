@@ -59,54 +59,6 @@ Null values can cause the expression to fail. Wrapping the cell.cross in an if()
 
 See this webpage on [Merging Datasets with Common Columns](https://blog.ouseful.info/2011/05/06/merging-datesets-with-common-columns-in-google-refine/)
 
-## Customized Facets
-
-### Contains Numbers (anywhere in the string)
-
-`isNotNull(value.match(/.*(\d).*/))`
-
-### Contains Characters other than Numbers
-
-`isNull(value.match(/(\d*)/)[0])`
-
-### Contains Letters (anywhere in the string)
-
-`isNotNull(value.match(/.*([A-Za-z]).*/))`
-
-### Contains Punctuation (anywhere in the string)
-
-'isNotNull(value.match(/.?\p{Punct}.?/))'
-
-### Leading Zeroes
-
-`if(value.startsWith(value.match(/(^0*)(\d*)/)[0]),value.match(/(^0*)(\d*)/)[0],'')`
-
-### Value Starts with String
-
-`isNotNull(value.match(/^Title from.*/))`
-
-OR
-
-`isNotNull(startsWith(value, "Title from"))`
-
-### String within Value
-
-`isNotNull(value.match(/.*(Lib).*/))`
-
-### One Value or Another
-
-`or(value =="MODS_2017Su",value =="ETD-NAF")`
-
-### Count Occurrences of Characters
-
-`value.split("your string").length()-1`
-
-### Facet by Facet Count
-
-Facet the value on "value" for column "last_name".
-
-`facetCount(value, "value", "last_name")`
-
 ## Parse by Particular Character
 
 _Original String_
