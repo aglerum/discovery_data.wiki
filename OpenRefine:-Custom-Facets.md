@@ -45,3 +45,41 @@ OR
 Facet the value on "value" for column "last_name".
 
 `facetCount(value, "value", "last_name")`
+
+### Parse specific substrings using split() based on a beginning and ending delimiting strings
+
+_Original string_
+
+`LDR pos. 06 = a,e AND LDR pos. 7 = i,s AND 008 pos. 06 != d AND 008 pos. 21 = n AND 008 pos. 23 != a,b,c,o,f,q,s`
+
+_GREL for first substring_
+
+value.split("AND")[0].substring(0,value.indexOf('='))
+
+_Result for first substring_
+
+'LDR pos. 06'
+
+_GREL for second substring_
+
+value.split("AND")[1].substring(0,value.indexOf('='))
+
+_Result for second substring_
+
+'LDR pos. 7'
+
+_GREL for third substring_
+
+value.split("AND")[2].substring(0,value.indexOf('='))
+
+_Result for third substring_
+
+'008 pos. 06'
+
+_GREL for fourth substring_
+
+value.split("AND")[3].substring(0,value.indexOf('='))
+
+_Result for fourth substring_
+
+'008 pos. 23'
