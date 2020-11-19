@@ -1,12 +1,45 @@
 # SQL Queries  (in no particular order)
 
+## Field 856 
+
+`SELECT `
+`sb.u01z00r_856.z00r_doc_number BIB,`
+
+`sb.al_hol_locn.sub_lib,`
+
+`sb.al_hol_locn.coll,`
+
+`SUBSTR(sb.u01z00r_856.z00r_field_code,4,1) Ind1,`
+
+`SUBSTR(sb.u01z00r_856.z00r_field_code,5,1) Ind2,`
+
+`sb.u01z00r_856.z00r_text Field_856`
+
+`FROM sb.u01z00r_856`
+
+`LEFT OUTER JOIN sb.al_hol_locn ON sb.u01z00r_856.z00r_doc_number = sb.al_hol_locn.bib_doc_num`
+
+`WHERE (`
+
+`SUBSTR(sb.u01z00r_856.z00r_field_code,4,1) != '4' OR`
+
+`(SUBSTR(sb.u01z00r_856.z00r_field_code,4,1) = '4' AND`
+
+`NOT (SUBSTR(sb.u01z00r_856.z00r_field_code,5,1) = '0' OR`
+
+`SUBSTR(sb.u01z00r_856.z00r_field_code,5,1) = '1' OR`
+
+`SUBSTR(sb.u01z00r_856.z00r_field_code,5,1) = '2')`)
+
+);`
+
 ## Inventories
 
 ### Holdings only
 
-SELECT sb.al_hol_locn.hol_doc_num HOL, sb.al_hol_locn.sub_lib SUB_LIB, sb.al_hol_locn.coll COLL
-FROM sb.al_hol_locn
-WHERE sb.al_hol_locn.sub_lib = 'FSULC' AND sb.al_hol_locn.coll = 'PER' AND sb.al_hol_locn.ind_1 = '1';
+`SELECT sb.al_hol_locn.hol_doc_num HOL, sb.al_hol_locn.sub_lib SUB_LIB, sb.al_hol_locn.coll COLL`
+`FROM sb.al_hol_locn`
+`WHERE sb.al_hol_locn.sub_lib = 'FSULC' AND sb.al_hol_locn.coll = 'PER' AND sb.al_hol_locn.ind_1 = '1';`
 
 ### Holdings and Barcode
 
