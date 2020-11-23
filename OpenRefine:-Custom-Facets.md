@@ -4,7 +4,7 @@
 
 `isNotNull(value.match(/.*(\d).*/))`
 
-### Contains Characters that are not Numbers
+### Contains Non-numeric Characters
 
 `isNull(value.match(/(\d*)/)[0])`
 
