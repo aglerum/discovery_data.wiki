@@ -6,7 +6,7 @@
 
 ### Contains Non-numeric Characters
 
-`isNull(value.match(/(\d*)/)[0])`
+`isNull(value.match(/(\d*)/))`
 
 ### Contains Letters (anywhere in the string)
 
@@ -14,7 +14,7 @@
 
 ### Contains Punctuation (anywhere in the string)
 
-'isNotNull(value.match(/.?\p{Punct}.?/))'
+`isNotNull(value.match(/.?\p{Punct}.?/))`
 
 ### Leading Zeroes
 
