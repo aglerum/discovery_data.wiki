@@ -18,6 +18,12 @@ Array elements output as strings:
 
 `[ "47", "48", "48", "49", "49", "49", "50", "50", etc.]`
 
+### Count number of elements in a string list
+
+`length(value.split(","))`
+
+`[ "47", "48", "48", "49", "49", "49", "50", "50", etc.]` = 8
+
 ### Convert a string list into an array of numbers
 
 `forEach(value.split(","), e, toNumber(e)))/length(forEach(value.split(","), e, toNumber(e))`
