@@ -33,6 +33,16 @@
 
 );`
 
+## Count Tags with Subfield 5
+
+`SELECT substr(z00r_field_code,1,3) Tag, COUNT(z00r_field_code)`
+
+`FROM SB.u01z00r_ext`
+
+`WHERE z00r_text LIKE "%$%" `
+
+`group by z00r_field_code, substr(z00r_field_code,1,3);`
+
 ## Inventories
 
 ### Holdings only
