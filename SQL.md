@@ -2,6 +2,8 @@
 
 ## Field 856 
 
+### 856 Fields that are not indicators 40, 41, or 42
+
 `SELECT `
 `sb.u01z00r_856.z00r_doc_number BIB,`
 
