@@ -2,7 +2,7 @@
 
 ## OCLC Duplicates
 
-## Institution Codes
+### Institution Codes
 
 `SELECT /*+ DYNAMIC_SAMPLING(2) ALL_ROWS */ `
 
@@ -28,7 +28,7 @@
 
 ### Sublibraries
 
-### Sublibraries and Titles
+### Institution Code, Sublibraries, and Titles
 
 SELECT /*+ DYNAMIC_SAMPLING(2) ALL_ROWS */` 
 `
