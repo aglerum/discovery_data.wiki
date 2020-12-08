@@ -2,6 +2,8 @@
 
 ## OCLC Duplicates
 
+## Institution Codes
+
 `SELECT /*+ DYNAMIC_SAMPLING(2) ALL_ROWS */ `
 
 `sb.al_oclc.oclc_num, `
@@ -21,6 +23,40 @@
 `GROUP BY sb.al_oclc.oclc_num `
 
 `HAVING count(*) > 1) `
+
+`ORDER BY sb.al_oclc.oclc_num, sb.al_oclc.bib_doc_num;`
+
+### Sublibraries
+
+### Sublibraries and Titles
+
+SELECT /*+ DYNAMIC_SAMPLING(2) ALL_ROWS */` 
+`
+`sb.al_oclc.oclc_num, `
+
+`sb.al_oclc.bib_doc_num,`
+
+`sb.al_key_links.inst,`
+
+`sb.al_hol_locn.sub_lib,`
+
+`sb.al_titles.display_title`
+
+`FROM sb.al_oclc`
+
+`LEFT OUTER JOIN sb.al_key_links ON sb.al_key_links.bib_doc = sb.al_oclc.bib_doc_num`
+
+`LEFT OUTER JOIN sb.al_hol_locn ON sb.al_key_links.bib_doc = sb.al_hol_locn.bib_doc_num`
+
+`LEFT OUTER JOIN sb.al_titles ON sb.al_key_links.bib_doc = sb.al_titles.bib_doc_num`
+
+`WHERE sb.al_oclc.oclc_num in (SELECT sb.al_oclc.oclc_num`
+
+`FROM sb.al_oclc`
+
+`GROUP BY sb.al_oclc.oclc_num `
+
+`HAVING count(*) > 1)`
 
 `ORDER BY sb.al_oclc.oclc_num, sb.al_oclc.bib_doc_num;`
 
