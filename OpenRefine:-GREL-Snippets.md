@@ -22,7 +22,7 @@ See this resource: [Creating Row and Record Indexes](https://kb.refinepro.com/20
 
 Create a column based on the row index numbers using this GREL:
 
-`if(rowIndex+1 < 1001,'Section 1',if(and(rowIndex+1 > 1000, rowIndex+1 < 2001),'Section 2',if(and(rowIndex+1 > 2000, rowIndex+1 < 3001),'Section 3',if(and(rowIndex+1 > 3000, value < 4001),'Section 4',if(and(rowIndex+1 > 4000, rowIndex+1 < 5001),'Section 5',if(and(rowIndex+1 > 5000, rowIndex+1 < 6001),'Section 6',if(and(rowIndex+1 > 6000, rowIndex+1 < 7001),'Section 7',if(and(rowIndex+1 > 7000, rowIndex+1 < 8001),'Section 8',if(and(rowIndex+1 > 8000, rowIndex+1 < 9001),'Section 9',if(and(rowIndex+1 > 9000, rowIndex+1 < 10001),'Section 10',''))))))))))`
+`if(rowIndex+1 < 1001,'Section 1',if(and(rowIndex+1 > 1000, rowIndex+1 < 2001),'Section 2',if(and(rowIndex+1 > 2000, rowIndex+1 < 3001),'Section 3',if(and(rowIndex+1 > 3000, rowIndex+1 < 4001),'Section 4',if(and(rowIndex+1 > 4000, rowIndex+1 < 5001),'Section 5',if(and(rowIndex+1 > 5000, rowIndex+1 < 6001),'Section 6',if(and(rowIndex+1 > 6000, rowIndex+1 < 7001),'Section 7',if(and(rowIndex+1 > 7000, rowIndex+1 < 8001),'Section 8',if(and(rowIndex+1 > 8000, rowIndex+1 < 9001),'Section 9',if(and(rowIndex+1 > 9000, rowIndex+1 < 10001),'Section 10',''))))))))))`
 
 
 ## Filling Null Values within a Record (i.e. "fill up")
