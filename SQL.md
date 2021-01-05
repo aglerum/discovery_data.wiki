@@ -357,6 +357,30 @@ This query retrieved a list of bib numbers where the record had a faculty public
 
 `WHERE sb.al_hol_locn.sub_lib = 'FSINF';`
 
+## Bib number and location based on fixed field value
+
+`SELECT /*+ DYNAMIC_SAMPLING(2) ALL_ROWS */ `
+
+`sb.al_hol_locn.sub_lib SUBLIB,`
+
+`sb.al_hol_locn.coll COLL,`
+
+`sb.u01z00r_ext.z00r_doc_number||'UXU01' UXU01`
+
+`FROM sb.u01z00r_ext`
+
+`JOIN sb.al_hol_locn ON sb.al_hol_locn.bib_doc_num = sb.u01z00r_ext.z00r_doc_number`
+
+`WHERE sb.al_hol_locn.inst = 'FS' `
+
+`AND (SUBSTR(sb.u01z00r_ext.z00r_field_code,1,3) = '008' `
+
+            `AND (substr(sb.u01z00r_ext.z00r_text,23,1) = 'o' `
+
+                `OR substr(sb.u01z00r_ext.z00r_text,23,1) = 's'))`
+
+`ORDER BY sb.al_hol_locn.sub_lib, sb.al_hol_locn.coll;`
+
 # From Mark Lopez's Archive
 
 ## Item Status Total Loan Counts FY
@@ -398,27 +422,3 @@ This query retrieved a list of bib numbers where the record had a faculty public
 `AND sb.al_circ_events.event_date_time < '01-JUL-18'`
 
 `GROUP BY sb.al_item_stat.DESCP;`
-
-## Bib number and location based on fixed field value
-
-`SELECT /*+ DYNAMIC_SAMPLING(2) ALL_ROWS */ `
-
-`sb.al_hol_locn.sub_lib SUBLIB,`
-
-`sb.al_hol_locn.coll COLL,`
-
-`sb.u01z00r_ext.z00r_doc_number||'UXU01' UXU01`
-
-`FROM sb.u01z00r_ext`
-
-`JOIN sb.al_hol_locn ON sb.al_hol_locn.bib_doc_num = sb.u01z00r_ext.z00r_doc_number`
-
-`WHERE sb.al_hol_locn.inst = 'FS' `
-
-`AND (SUBSTR(sb.u01z00r_ext.z00r_field_code,1,3) = '008' `
-
-            `AND (substr(sb.u01z00r_ext.z00r_text,23,1) = 'o' `
-
-                `OR substr(sb.u01z00r_ext.z00r_text,23,1) = 's'))`
-
-`ORDER BY sb.al_hol_locn.sub_lib, sb.al_hol_locn.coll;`
