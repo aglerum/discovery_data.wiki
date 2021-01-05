@@ -110,31 +110,44 @@ SELECT /*+ DYNAMIC_SAMPLING(2) ALL_ROWS */`
 ### Holdings only
 
 `SELECT sb.al_hol_locn.hol_doc_num HOL, sb.al_hol_locn.sub_lib SUB_LIB, sb.al_hol_locn.coll COLL`
+
 `FROM sb.al_hol_locn`
+
 `WHERE sb.al_hol_locn.sub_lib = 'FSULC' AND sb.al_hol_locn.coll = 'PER' AND sb.al_hol_locn.ind_1 = '1';`
 
 ### Holdings and Barcode
 
-SELECT sb.al_hol_locn.hol_doc_num HOL, sb.al_hol_locn.sub_lib SUB_LIB, sb.al_hol_locn.coll COLL, sb.al_items.barcode
-FROM sb.al_hol_locn
-LEFT OUTER JOIN sb.al_items ON sb.al_hol_locn.hol_doc_num = sb.al_items.hol_doc_num
-WHERE sb.al_hol_locn.sub_lib = 'FSULC';
+`SELECT sb.al_hol_locn.hol_doc_num HOL, sb.al_hol_locn.sub_lib SUB_LIB, sb.al_hol_locn.coll COLL, sb.al_items.barcode`
+
+`FROM sb.al_hol_locn`
+
+`LEFT OUTER JOIN sb.al_items ON sb.al_hol_locn.hol_doc_num = sb.al_items.hol_doc_num`
+
+`WHERE sb.al_hol_locn.sub_lib = 'FSULC';`
 
 ### Holdings Limited to 852 852 $h Class Number
 
-SELECT SB.u60z00r_852.z00r_doc_number HOL, SB.u60z00r_852.z00r_field_code TAG, SB.u60z00r_852.z00r_text FIELD, SB.al_hol_sta.sta_value STA
-FROM SB.u60z00r_852
-LEFT OUTER JOIN SB.al_hol_sta ON SB.al_hol_sta.hol_doc = SB.u60z00r_852.z00r_doc_number
-WHERE SB.u60z00r_852.z00r_text LIKE '$$aFTaSU$$bFSULC$$cPER$$h130%' 
-    OR SB.u60z00r_852.z00r_text LIKE '$$aFTaSU$$bFSULC$$cPER$$h370%';
+`SELECT SB.u60z00r_852.z00r_doc_number HOL, SB.u60z00r_852.z00r_field_code TAG, SB.u60z00r_852.z00r_text FIELD, SB.al_hol_sta.sta_value STA`
+
+`FROM SB.u60z00r_852`
+
+`LEFT OUTER JOIN SB.al_hol_sta ON SB.al_hol_sta.hol_doc = SB.u60z00r_852.z00r_doc_number`
+
+`WHERE SB.u60z00r_852.z00r_text LIKE '$$aFTaSU$$bFSULC$$cPER$$h130%'`
+ 
+    `OR SB.u60z00r_852.z00r_text LIKE '$$aFTaSU$$bFSULC$$cPER$$h370%';`
 
 ### Holdings and Barcode Limited to Item Call Number Base
 
-SELECT sb.al_hol_locn.hol_doc_num HOL, sb.al_hol_locn.sub_lib SUB_LIB, sb.al_hol_locn.coll COLL, sb.al_call_number.cn_display CALL_NUM
-FROM sb.al_hol_locn
-LEFT OUTER JOIN sb.al_call_number ON sb.al_hol_locn.hol_doc_num = sb.al_call_number.hol_doc_num
-WHERE sb.al_hol_locn.inst = 'FS' AND (sb.al_call_number.cn_stem = '130' OR sb.al_call_number.cn_stem = '370')
-ORDER BY sb.al_call_number.cn_display;
+`SELECT sb.al_hol_locn.hol_doc_num HOL, sb.al_hol_locn.sub_lib SUB_LIB, sb.al_hol_locn.coll COLL, sb.al_call_number.cn_display CALL_NUM`
+
+`FROM sb.al_hol_locn`
+
+`LEFT OUTER JOIN sb.al_call_number ON sb.al_hol_locn.hol_doc_num = sb.al_call_number.hol_doc_num`
+
+`WHERE sb.al_hol_locn.inst = 'FS' AND (sb.al_call_number.cn_stem = '130' OR sb.al_call_number.cn_stem = '370')`
+
+`ORDER BY sb.al_call_number.cn_display;`
 
 ## Parse TEXT into "Starts With" Subfields
 
@@ -385,3 +398,27 @@ This query retrieved a list of bib numbers where the record had a faculty public
 `AND sb.al_circ_events.event_date_time < '01-JUL-18'`
 
 `GROUP BY sb.al_item_stat.DESCP;`
+
+## Bib number and location based on fixed field value
+
+`SELECT /*+ DYNAMIC_SAMPLING(2) ALL_ROWS */ `
+
+`sb.al_hol_locn.sub_lib SUBLIB,`
+
+`sb.al_hol_locn.coll COLL,`
+
+`sb.u01z00r_ext.z00r_doc_number||'UXU01' UXU01`
+
+`FROM sb.u01z00r_ext`
+
+`JOIN sb.al_hol_locn ON sb.al_hol_locn.bib_doc_num = sb.u01z00r_ext.z00r_doc_number`
+
+`WHERE sb.al_hol_locn.inst = 'FS' `
+
+`AND (SUBSTR(sb.u01z00r_ext.z00r_field_code,1,3) = '008' `
+
+            `AND (substr(sb.u01z00r_ext.z00r_text,23,1) = 'o' `
+
+                `OR substr(sb.u01z00r_ext.z00r_text,23,1) = 's'))`
+
+`ORDER BY sb.al_hol_locn.sub_lib, sb.al_hol_locn.coll;`
