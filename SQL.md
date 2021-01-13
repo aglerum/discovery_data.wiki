@@ -2,7 +2,7 @@
 
 ## OCLC Duplicates
 
-### Institution Codes
+### Institution Codes Only
 
 `SELECT /*+ DYNAMIC_SAMPLING(2) ALL_ROWS */ `
 
@@ -22,7 +22,39 @@
 
 `GROUP BY sb.al_oclc.oclc_num `
 
-`HAVING count(*) > 1) `
+`HAVING count(*) > 1) ```
+
+`ORDER BY sb.al_oclc.oclc_num, sb.al_oclc.bib_doc_num;`
+
+### Institution Codes when STA present
+
+`SELECT /*+ DYNAMIC_SAMPLING(2) ALL_ROWS */`
+
+`sb.al_oclc.oclc_num,`
+
+`sb.al_oclc.bib_doc_num,`
+
+`sb.al_sta.sta_value,`
+
+`sb.al_key_links.inst`
+
+`FROM sb.al_oclc`
+
+`LEFT OUTER JOIN sb.al_key_links ON sb.al_key_links.bib_doc = sb.al_oclc.bib_doc_num`
+
+`LEFT OUTER JOIN sb.al_sta ON sb.al_sta.bib_doc_num = sb.al_oclc.bib_doc_num`
+
+`WHERE `
+
+`sb.al_sta.type = 'B' AND`
+
+`(sb.al_oclc.oclc_num in (SELECT sb.al_oclc.oclc_num`
+
+`FROM sb.al_oclc`
+
+`GROUP BY sb.al_oclc.oclc_num`
+
+`HAVING count(*) > 1))`
 
 `ORDER BY sb.al_oclc.oclc_num, sb.al_oclc.bib_doc_num;`
 
