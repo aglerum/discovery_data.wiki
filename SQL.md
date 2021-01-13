@@ -22,7 +22,7 @@
 
 `GROUP BY sb.al_oclc.oclc_num `
 
-`HAVING count(*) > 1) ```
+`HAVING count(*) > 1) `
 
 `ORDER BY sb.al_oclc.oclc_num, sb.al_oclc.bib_doc_num;`
 
