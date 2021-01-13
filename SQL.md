@@ -2,7 +2,7 @@
 
 ## OCLC Duplicates
 
-### Institution Codes Only
+### OCLC Number, BIB Number, Institution Codes
 
 `SELECT /*+ DYNAMIC_SAMPLING(2) ALL_ROWS */ `
 
