@@ -1,5 +1,17 @@
 # SQL Queries  (in no particular order)
 
+## Change the Subject
+
+`SELECT z00r_doc_number, z00r_field_code, z00r_text`
+
+`FROM sb.u01z00r_ext`
+
+`WHERE z00r_field_code LIKE '6%'`
+
+`AND substr(z00r_field_code,5,1) = '0'`
+
+`AND z00r_text LIKE '%African American%';`
+
 ## OCLC Duplicates
 
 ### OCLC Number, BIB Number, Institution Codes
