@@ -1,5 +1,23 @@
 # SQL Queries  (in no particular order)
 
+## Items no Holdings
+
+`SELECT `
+
+`bib_doc_num,`
+
+`hol_doc_num,`
+
+`sub_lib,`
+
+`coll_code,`
+
+`barcode`
+
+`FROM sb.al_items`
+
+`WHERE inst = 'FS' AND hol_doc_num = '000000000';`
+
 ## Change the Subject
 
 `SELECT z00r_doc_number, z00r_field_code, z00r_text`
