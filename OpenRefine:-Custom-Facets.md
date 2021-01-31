@@ -40,6 +40,12 @@ OR
 
 `value.split("your string").length()-1`
 
+### String contains delimiter(s) and only that delimiter(s)
+
+If checking for $$u
+
+`split('$$u').length() == split('$$').length()`
+
 ### Facet by Facet Count
 
 Facet the value on "value" for column "last_name".
