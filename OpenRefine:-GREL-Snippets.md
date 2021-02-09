@@ -61,6 +61,10 @@ See this webpage on [Merging Datasets with Common Columns](https://blog.ouseful.
 
 ## Parse by Particular Character
 
+### Zoe's adaptation of Terry Resse's Regex to parse out subfields
+
+`value.find(/(?<one>\$\$u)([^$]*)/).join("")`
+
 _Original String_
 
 `FAMU ARCHITECTURE LIBRARY`
