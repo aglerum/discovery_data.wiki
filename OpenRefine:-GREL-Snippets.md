@@ -65,6 +65,8 @@ See this webpage on [Merging Datasets with Common Columns](https://blog.ouseful.
 
 `value.find(/(?<one>\$\$u)([^$]*)/).join("")`
 
+### Less eloquent GREL
+
 _Original String_
 
 `FAMU ARCHITECTURE LIBRARY`
