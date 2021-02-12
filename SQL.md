@@ -163,7 +163,7 @@ SELECT /*+ DYNAMIC_SAMPLING(2) ALL_ROWS */`
 
 `FROM SB.u01z00r_ext`
 
-`WHERE z00r_text LIKE "%$%" `
+`WHERE z00r_text LIKE "%$5%" `
 
 `group by z00r_field_code, substr(z00r_field_code,1,3);`
 
