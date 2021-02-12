@@ -1,5 +1,24 @@
 # SQL Queries  (in no particular order)
 
+## Resource of Alpeh to Alma SQL
+
+[https://wiki.harvard.edu/confluence/display/LibraryStaffDoc/Advanced+Formulas](https://wiki.harvard.edu/confluence/display/LibraryStaffDoc/Advanced+Formulas)
+
+## Retrieve columns based on count of specific characters (i.e. a subfield delimiter)
+
+`SELECT  /*+ DYNAMIC_SAMPLING(2) ALL_ROWS */ `
+
+`z00r_doc_number,`
+
+`z00r_field_code,`
+
+`z00r_text`
+
+`FROM SB.u01z00r_ext`
+
+`WHERE z00r_text LIKE '%$%' AND REGEXP_COUNT (z00r_text, '\$\') > 1;`
+
+
 ## Items no Holdings
 
 `SELECT `
