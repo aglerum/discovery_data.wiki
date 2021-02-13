@@ -61,12 +61,6 @@ See this webpage on [Merging Datasets with Common Columns](https://blog.ouseful.
 
 ## Parse by Particular Character
 
-### Zoe's adaptation of Terry Resse's Regex to parse out subfields
-
-`value.find(/(?<one>\$\$u)([^$]*)/).join("")`
-
-### Less eloquent GREL
-
 _Original String_
 
 `FAMU ARCHITECTURE LIBRARY`
@@ -95,72 +89,11 @@ _Result String_
 
 ## Parse Subfields in Aleph Sequential
 
-See **Better Solution** below.
+### Zoe's adaptation of Terry Resse's Regex to parse out subfields
 
-_Original String_
+`value.find(/(?<one>\$\$u)([^$]*)/).join("")`
 
-`$$affmfgc$$bGCUMN$$cMAIN$$hHF5387$$i.B6 1997$$xnoc2`
-
-_GREL_
-
-In this example, the value for $a is parsed.
-
-`value.match(/(\${2}a{1})(.*)(\${2}b{1}).*/)[1]`
-
-_Result String_
-
-`ffmfgc`
-
-In this example, the value for $h is parsed.
-
-`value.match(/(.*\${2}h{1})(.*)(\${2}i{1}).*/)[1]`
-
-_Result String_
-
-`HF5387`
-
-Note: The examples above are effective in parsing subfields $a-c and $h but further parsing is necessary to account for subfields $i, $t, $x, and $z. 
-
-For example, this GREL parsing out the $i from the $x but does not parse out $t.
-
-_GREL_
-
-`if(contains(value, '$$x'),value.match(/.*(\${2}i{1})(.*)(\${2}x{1}.*)/)[1],value.match(/^(.*\${2}i{1})(.*)?/)[1])`
-
-_Original String_
-
-`$$affmfgc$$bGCUMN$$cMAIN$$hHF5387$$i.B6 1997$$xnoc2`
-
-_Result String_
-
-`.B6 1997`
-
-_Original String_
-
-`$$aFPeU$$bWFPAC$$cPGEN$$hPS3511.A86$$iS68 1956`
-
-_Result String_
-
-`S68 1956`
-
-_Original String_
-
-`$$aFPeU$$bWFPAC$$cPGEN$$hPS3511.A86$$iS68 1956$$t2`
-
-_Result String_
-
-`S68 1956$$t2`
-
-Workaround: Strip subsequent subfields using this pattern.
-
-1. Filter by `contains(value,'$$')`, select true.
-2. Get the substring before the delimiter: `substring(value,0,indexOf(value,'$$'))`.
-
-Or better yet, achieve the same thing using a conditional/
-
-`if(contains(value,'$$'),substring(value,0,indexOf(value,'$$')),value)`
-
-### **Better Solution**
+### Less eloquent GREL
 
 Check if regex pattern matches the source string. If so, then select one substring else the existing value.
 
