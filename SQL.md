@@ -143,6 +143,28 @@ SELECT /*+ DYNAMIC_SAMPLING(2) ALL_ROWS */`
 
 ## Field 856 
 
+### 856 fields for institution with Sublibraries and Collections
+
+_For FIU (Florida International University)_
+
+`SELECT `
+
+`SB.u01z00r_856.z00r_doc_number BIB,`
+
+`sb.al_hol_locn.sub_lib,`
+
+`sb.al_hol_locn.coll,`
+
+`SB.u01z00r_856.z00r_field_code TAG,`
+
+`SB.u01z00r_856.z00r_text FIELD`
+
+`FROM SB.u01z00r_856`
+
+`LEFT OUTER JOIN sb.al_hol_locn ON sb.al_hol_locn.bib_doc_num = SB.u01z00r_856.z00r_doc_number`
+
+`WHERE sb.al_hol_locn.inst = 'FI';`
+
 ### 856 Fields that are not indicators 40, 41, or 42
 
 `SELECT `
