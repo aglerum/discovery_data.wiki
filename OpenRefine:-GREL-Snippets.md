@@ -121,24 +121,6 @@ Null, since that was the existing value. In practice the column to be populated 
 
 _Note:_ Verify the transformation. Results can vary with repeated subfield codes.
 
-After parsing out subfield string (into SUBFIELD_Z column), remove that subfield string from the source column (SUBFIELD_U). 
-
-_Note:_ The column with the parsed values needs to be facet by blank and set to false. The replace is only effective if values are present otherwise the source values are nulled out.
-
-`if(contains(value,'$$z'),replace(value, cells.SUBFIELD_Z.value,''),value)`
-
-This GREL parse out consecutive subfield strings:
-
-`if(cells.SUBFIELD_U.value == cells.SUBFIELD_U.value.match(/(\${2}u.*\${2}z.*\${2}z.*\${2}z.*)/)[0],join(cells.SUBFIELD_U.value.match(/(\${2}u.*)(\${2}z.*)(\${2}z.*)(\${2}z.*)/).get(1,4),''),value)`
-
-_Source_
-
-`$$uhttp://ovidsp.ovid.com/ovidweb.cgi?T=JS&NEWS=n&CSC=Y&PAGE=booktext&D=books&AN=02070851$&XPATH=/PG(0)$$zAccess restricted: Dal users only.$$zPlease use Logoff to exit.$$zUnlimited access available.`
-
-_Result_
-
-`$$zAccess restricted: Dal users only.$$zPlease use Logoff to exit.$$zUnlimited access available.`
-
 ## Parse out interior string plus conditional
 
 _Original String_
