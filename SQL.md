@@ -1,6 +1,6 @@
 # SQL Queries  (in no particular order)
 
-## Resource of Alpeh to Alma SQL
+## Resource of Aleph to Alma SQL
 
 [https://wiki.harvard.edu/confluence/display/LibraryStaffDoc/Advanced+Formulas](https://wiki.harvard.edu/confluence/display/LibraryStaffDoc/Advanced+Formulas)
 
