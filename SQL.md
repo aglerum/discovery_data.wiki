@@ -4,6 +4,24 @@
 
 [https://wiki.harvard.edu/confluence/display/LibraryStaffDoc/Advanced+Formulas](https://wiki.harvard.edu/confluence/display/LibraryStaffDoc/Advanced+Formulas)
 
+## HOL 852 with blank $b or $c
+
+`SELECT`
+
+`inst,`
+
+`bib_doc_num,`
+
+`hol_doc_num,`
+
+`sub_lib,`
+
+`coll`
+
+`FROM SB.al_hol_locn`
+
+`WHERE inst = 'FS' and (sub_lib IS NULL OR coll IS NULL);`
+
 ## Retrieve columns based on count of specific characters (i.e. a subfield delimiter)
 
 `SELECT  /*+ DYNAMIC_SAMPLING(2) ALL_ROWS */ `
