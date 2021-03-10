@@ -55,6 +55,22 @@
 
 `WHERE inst = 'FS' AND hol_doc_num = '000000000';`
 
+## ADM no Item
+
+_I think this works...._
+
+To get non-deleted ADM records which do not have any items linked to them:
+
+`SELECT sb.al_key_links.adm_doc`
+
+`FROM sb.al_key_links `
+
+`WHERE sb.al_key_links.bib_doc IN `
+
+    `(SELECT sb.al_key_links.adm_doc FROM sb.al_key_links ) `
+
+        `MINUS SELECT sb.al_items.adm_doc_num FROM sb.al_items;`
+
 ## Change the Subject
 
 `SELECT z00r_doc_number, z00r_field_code, z00r_text`
