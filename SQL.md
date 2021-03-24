@@ -4,6 +4,23 @@
 
 [https://wiki.harvard.edu/confluence/display/LibraryStaffDoc/Advanced+Formulas](https://wiki.harvard.edu/confluence/display/LibraryStaffDoc/Advanced+Formulas)
 
+## Multiple Holdings on one Bib
+
+`SELECT /*+ DYNAMIC_SAMPLING(2) ALL_ROWS */`
+`sb.al_key_links.bib_doc,`
+`sb.al_key_links.hol_doc,`
+`sb.al_hol_locn.sub_lib,`
+`sb.al_hol_locn.coll`
+`FROM sb.al_key_links`
+`LEFT OUTER JOIN sb.al_hol_locn ON sb.al_hol_locn.hol_doc_num = sb.al_key_links.hol_doc`
+`WHERE sb.al_key_links.inst = 'FS' AND `
+`sb.al_key_links.bib_doc in `
+	`(SELECT sb.al_key_links.bib_doc`
+	`FROM sb.al_key_links`
+	`GROUP BY sb.al_key_links.bib_doc`
+	`HAVING count(*) > 1)`
+`ORDER BY sb.al_key_links.bib_doc, sb.al_key_links.hol_doc;`
+
 ## HOL 852 with blank $b or $c
 
 `SELECT`
