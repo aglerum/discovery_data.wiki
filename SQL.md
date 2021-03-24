@@ -6,6 +6,8 @@
 
 ## Multiple Holdings on one Bib
 
+_Thought_ this would work but it is retrieves ALL holdings records
+
 `SELECT /*+ DYNAMIC_SAMPLING(2) ALL_ROWS */`
 
 `sb.al_key_links.bib_doc,`
