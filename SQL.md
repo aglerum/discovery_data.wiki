@@ -6,35 +6,29 @@
 
 ## Multiple Holdings on one Bib
 
-_Thought_ this would work but it is retrieves ALL holdings records
-
 `SELECT /*+ DYNAMIC_SAMPLING(2) ALL_ROWS */`
 
-`sb.al_key_links.bib_doc,`
+`sb.al_hol_locn.bib_doc_num,`
 
-`sb.al_key_links.hol_doc,`
+`sb.al_hol_locn.hol_doc_num,`
 
 `sb.al_hol_locn.sub_lib,`
 
 `sb.al_hol_locn.coll`
 
-`FROM sb.al_key_links`
+`FROM sb.al_hol_locn`
 
-`LEFT OUTER JOIN sb.al_hol_locn ON sb.al_hol_locn.hol_doc_num = sb.al_key_links.hol_doc`
+`WHERE sb.al_hol_locn.inst = 'FS' AND`
 
-`WHERE sb.al_key_links.inst = 'FS' AND`
+`sb.al_hol_locn.bib_doc_num IN`
 
-`sb.al_key_links.bib_doc in`
+    `(SELECT sb.al_hol_locn.bib_doc_num`
 
-	`(SELECT sb.al_key_links.bib_doc`
+        `FROM sb.al_hol_locn`
 
-	`FROM sb.al_key_links`
+        `WHERE sb.al_hol_locn.inst = 'FS'`
 
-	`GROUP BY sb.al_key_links.bib_doc`
-
-	`HAVING count(*) > 1)`
-
-`ORDER BY sb.al_key_links.bib_doc, sb.al_key_links.hol_doc;`
+        `GROUP BY sb.al_hol_locn.bib_doc_num HAVING COUNT(*) > 1);`
 
 ## HOL 852 with blank $b or $c
 
