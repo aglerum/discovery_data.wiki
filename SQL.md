@@ -2,9 +2,9 @@
 
 ## Aleph SQL Resources
 
-[https://knowledge.exlibrisgroup.com/Aleph/Knowledge_Articles/SQL_to_locate_BIBHOL_recs_without_items%3B_BIBs_without_ADM%3B_etc._*MASTER_RECORD*](Ex Libris Knowledge Base: SQL to locate BIB/HOL recs without items; etc.)
+[Ex Libris Knowledge Base: SQL to locate BIB/HOL recs without items; etc.](https://knowledge.exlibrisgroup.com/Aleph/Knowledge_Articles/SQL_to_locate_BIBHOL_recs_without_items%3B_BIBs_without_ADM%3B_etc._*MASTER_RECORD*)
 
-[https://wiki.harvard.edu/confluence/display/LibraryStaffDoc/Advanced+Formulas](Harvard: Advanced+Formulas)
+[Harvard: Advanced+Formulas](https://wiki.harvard.edu/confluence/display/LibraryStaffDoc/Advanced+Formulas)
 
 ## Multiple Holdings on one Bib
 
