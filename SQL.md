@@ -62,6 +62,33 @@
 
 `WHERE z00r_text LIKE '%$%' AND REGEXP_COUNT (z00r_text, '\$\') > 1;`
 
+## Holdings no Items
+
+`SELECT`
+
+`sb.al_key_links.bib_doc BIB,`
+
+`sb.al_key_links.hol_doc HOL,`
+
+`sb.al_hol_locn.sub_lib SUBLIB,`
+
+`sb.al_hol_locn.coll COLL`
+
+`FROM sb.al_key_links`
+
+`LEFT OUTER JOIN sb.al_items on sb.al_items.adm_doc_num =  sb.al_key_links.adm_doc`
+
+`LEFT OUTER JOIN sb.al_hol_locn on sb.al_hol_locn.hol_doc_num =  sb.al_key_links.hol_doc`
+
+`WHERE sb.al_key_links.inst = 'FS' AND sb.al_key_links.hol_doc IN`
+
+`(SELECT sb.al_key_links.hol_doc`
+
+`FROM sb.al_key_links`
+
+`WHERE sb.al_key_links.hol_doc IS NOT NULL minus`
+
+    `SELECT sb.al_items.hol_doc_num FROM sb.al_items);`
 
 ## Items no Holdings
 
