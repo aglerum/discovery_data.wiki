@@ -62,7 +62,7 @@
 
 `FROM SB.u01z00r_ext`
 
-`WHERE z00r_text LIKE '%$%' AND REGEXP_COUNT (z00r_text, '\$\') > 1;`
+`WHERE z00r_text LIKE '%$5%' AND REGEXP_COUNT (z00r_text, '\$\$5') > 1;`
 
 ## Holdings no Items
 
