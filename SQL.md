@@ -6,6 +6,24 @@
 
 [Harvard: Advanced+Formulas](https://wiki.harvard.edu/confluence/display/LibraryStaffDoc/Advanced+Formulas)
 
+## STA with institutions for particular value
+
+`SELECT /*+ DYNAMIC_SAMPLING(2) ALL_ROWS */ DISTINCT`
+
+`sb.al_key_links.inst,`
+
+`sb.al_sta.bib_doc_num,`
+
+`sb.al_sta.sta_value`
+
+`FROM sb.al_sta`
+
+`LEFT OUTER JOIN sb.al_key_links ON sb.al_key_links.bib_doc = sb.al_sta.bib_doc_num`
+
+`WHERE sb.al_sta.type = 'B' AND`
+
+`sb.al_sta.sta_value = 'USE RESTRICTED TO SUBSCRIBERS';`
+
 ## Multiple Holdings on one Bib
 
 `SELECT /*+ DYNAMIC_SAMPLING(2) ALL_ROWS */`
