@@ -130,19 +130,27 @@
 
 ## ADM no Item
 
-_I think this works...._
+`SELECT sb.al_key_links.adm_doc`
 
-To get non-deleted ADM records which do not have any items linked to them:
+`FROM sb.al_key_links`
+
+`WHERE sb.al_key_links.bib_doc IN`
+
+`(SELECT sb.al_key_links.adm_doc FROM sb.al_key_links)`
+
+`MINUS SELECT sb.al_items.adm_doc_num FROM sb.al_items;`
+
+## ADM no Order
 
 `SELECT sb.al_key_links.adm_doc`
 
-`FROM sb.al_key_links `
+`FROM sb.al_key_links`
 
-`WHERE sb.al_key_links.bib_doc IN `
+`WHERE sb.al_key_links.adm_doc IN`
 
-    `(SELECT sb.al_key_links.adm_doc FROM sb.al_key_links ) `
+`(SELECT sb.al_key_links.adm_doc FROM sb.al_key_links)`
 
-        `MINUS SELECT sb.al_items.adm_doc_num FROM sb.al_items;`
+`MINUS SELECT sb.al_orders.adm_doc_num FROM sb.al_orders;`
 
 ## Change the Subject
 
