@@ -77,6 +77,12 @@ Null values can cause the expression to fail. Wrapping the cell.cross in an if()
 
 See this webpage on [Merging Datasets with Common Columns](https://blog.ouseful.info/2011/05/06/merging-datesets-with-common-columns-in-google-refine/)
 
+## Replace spaces with blank character
+
+This is handy for filling in blank indicators
+
+`value.replace(' ','␢')`
+
 ## Remove punctuation
 
 Note this does not remove all special characters. For example, it removes a hyphen (-) but not a m-dash (—).
