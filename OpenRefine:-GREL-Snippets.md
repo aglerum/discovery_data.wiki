@@ -83,6 +83,10 @@ This is handy for filling in blank indicators
 
 `value.replace(' ','␢')`
 
+## Create an "FSU Libraries" column based on Library Code
+
+`if(value == 'FSLAW','Law Library',if(value == 'FSMED','Medical Library',if(value == 'FSMUS','Music Library',if(value == 'FSRIN','Ringling Library','Strozier Libraries'))))`
+
 ## Remove punctuation
 
 Note this does not remove all special characters. For example, it removes a hyphen (-) but not a m-dash (—).
