@@ -91,7 +91,7 @@ This is handy for filling in blank indicators
 
 Note this does not remove all special characters. For example, it removes a hyphen (-) but not a m-dash (—).
 
-value.replace(/\p{Punct}/,'')
+`value.replace(/\p{Punct}/,'')`
 
 ## Parse by Particular Character
 
